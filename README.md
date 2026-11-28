@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-3d-neural-core-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-3d-neural-core-light.svg" />
-  <img src="./assets/hero-3d-neural-core-dark.svg" width="100%" alt="Atharva Upendra Wani overview and rotating 4D wireframe" />
+  <img src="./assets/hero-3d-neural-core-dark.svg" width="100%" alt="Atharva Upendra Wani periodic wordmark and 3D crystal lattice" />
 </picture>
 
 <p>
@@ -15,12 +15,12 @@
 </p>
 
 <sub>
-  <a href="#sec-skyline">Contributions</a> &nbsp;·&nbsp;
-  <a href="#sec-stack">Languages</a> &nbsp;·&nbsp;
-  <a href="#sec-topology">System map</a> &nbsp;·&nbsp;
-  <a href="#sec-systems">Projects</a> &nbsp;·&nbsp;
-  <a href="#sec-benchmarks">Benchmarks</a> &nbsp;·&nbsp;
-  <a href="#sec-experience">Experience</a>
+  <a href="#sec-skyline">Batch Log</a> &nbsp;·&nbsp;
+  <a href="#sec-stack">Reagents</a> &nbsp;·&nbsp;
+  <a href="#sec-topology">Synthesis</a> &nbsp;·&nbsp;
+  <a href="#sec-systems">Formulations</a> &nbsp;·&nbsp;
+  <a href="#sec-benchmarks">Assays</a> &nbsp;·&nbsp;
+  <a href="#sec-experience">Field Notes</a>
 </sub>
 
 </div>
@@ -30,13 +30,13 @@
 I build ML systems, agentic pipelines, and FastAPI backends, focusing on deterministic evaluation, quantized inference, and readable interfaces. I am pursuing a B.Tech in AI and Machine Learning at P.E.S. Modern College of Engineering alongside a BS in Data Science at IIT Madras, and recently worked as an AI Engineer Intern at Boatigo.
 
 <a name="sec-skyline"></a>
-## Contributions over the last 12 months
+## Batch Log · Contributions over the last 12 months
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-3d-skyline-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/contrib-3d-skyline-light.svg" />
-    <img src="./assets/contrib-3d-skyline-dark.svg" width="100%" alt="Isometric 3D view of 691 GitHub contributions across 371 days" />
+    <img src="./assets/contrib-3d-skyline-dark.svg" width="100%" alt="Isometric 3D desert and crystal terrain of 692 GitHub contributions across 371 days" />
   </picture>
 </div>
 
@@ -46,7 +46,7 @@ I build ML systems, agentic pipelines, and FastAPI backends, focusing on determi
 
 <p>Parsed from <code>github.com/users/atharva081106/contributions</code> (<code>2025-11-23</code> to <code>2026-11-28</code>, <code>371</code> days) and updated every 12 hours via <a href="./.github/workflows/telemetry.yml"><code>.github/workflows/telemetry.yml</code></a> and <a href="./scripts/generate_assets.py"><code>scripts/generate_assets.py</code></a>.</p>
 
-<p><code>691</code> contributions across <code>78</code> active days, peaking at <code>93</code> on <code>2026-11-08</code> with an <code>8</code>-day streak across <code>16</code> original public repositories (<code>19</code> including <code>3</code> open-source forks).</p>
+<p><code>692</code> contributions across <code>78</code> active days, peaking at <code>93</code> on <code>2026-11-08</code> with an <code>8</code>-day streak across <code>16</code> original public repositories (<code>19</code> including <code>3</code> open-source forks).</p>
 
 <table>
   <tr>
@@ -68,21 +68,21 @@ I build ML systems, agentic pipelines, and FastAPI backends, focusing on determi
     <td align="right"><code>52</code></td>
     <td align="right"><code>298</code></td>
     <td align="right"><code>52</code></td>
-    <td align="right"><code>232</code></td>
-    <td align="right"><b><code>691</code></b></td>
+    <td align="right"><code>233</code></td>
+    <td align="right"><b><code>692</code></b></td>
   </tr>
 </table>
 
 </details>
 
 <a name="sec-stack"></a>
-## Language footprint and capability profile
+## Reagents · Language footprint and capability profile
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-3d-prisms-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/stack-3d-prisms-light.svg" />
-    <img src="./assets/stack-3d-prisms-dark.svg" width="100%" alt="3D hexagonal language distribution and capability curve" />
+    <img src="./assets/stack-3d-prisms-dark.svg" width="100%" alt="3D graduated cylinders and benzene molecular capability ring" />
   </picture>
 </div>
 
@@ -101,20 +101,20 @@ I build ML systems, agentic pipelines, and FastAPI backends, focusing on determi
 </details>
 
 <a name="sec-topology"></a>
-## System map
+## Synthesis · Molecular system graph
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/projects-3d-topology-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/projects-3d-topology-light.svg" />
-    <img src="./assets/projects-3d-topology-dark.svg" width="100%" alt="Orbital system graph connecting seven repositories" />
+    <img src="./assets/projects-3d-topology-dark.svg" width="100%" alt="Molecular synthesis graph connecting seven repositories" />
   </picture>
 </div>
 
 <a name="sec-systems"></a>
-## Projects
+## Formulations · Projects
 
-### [SatQuery-AI](https://github.com/atharva081106/SatQuery-AI)
+### [Sq] [SatQuery-AI](https://github.com/atharva081106/SatQuery-AI)
 <sub>Multimodal satellite imagery system (ISRO SAC PS26167) · Private repo (210 commits) · [Live demo](https://sat-query-ai-frontiers.vercel.app/)</sub>
 
 Offline agentic vision-language system for optical-SAR fusion, bi-temporal change VQA, land-cover segmentation, and RFC 7946 GeoJSON export behind a geospatial compatibility gate.
@@ -133,7 +133,7 @@ Offline agentic vision-language system for optical-SAR fusion, bi-temporal chang
 
 <br/>
 
-### [neoforge](https://github.com/atharva081106/neoforge)
+### [Nf] [neoforge](https://github.com/atharva081106/neoforge)
 <sub>ML experimentation and model registry · 19 commits · [Live app](https://neuroforge.atharvawani.workers.dev)</sub>
 
 Translates natural-language ML goals into deterministic training pipelines, constrained Optuna HPO, bounded LangGraph planning, Pareto selection across recall and CPU latency, ONNX conversion, and SHA-256 verified deployment bundles.
@@ -150,7 +150,7 @@ Translates natural-language ML goals into deterministic training pipelines, cons
 
 <br/>
 
-### [Coldpulse-Ops](https://github.com/atharva081106/Coldpulse-Ops)
+### [Cp] [Coldpulse-Ops](https://github.com/atharva081106/Coldpulse-Ops)
 <sub>Cold-chain operations console · 12 commits · [CI status](https://github.com/atharva081106/Coldpulse-Ops/actions)</sub>
 
 Agentic operations console combining refrigerated fleet telemetry, live weather corridor scoring, SOP retrieval, and human-in-the-loop escalation approvals under read-only SQL guardrails.
@@ -167,7 +167,7 @@ Agentic operations console combining refrigerated fleet telemetry, live weather 
 
 <br/>
 
-### [Voice-Enabled_RAG](https://github.com/atharva081106/Voice-Enabled_RAG)
+### [Vr] [Voice-Enabled_RAG](https://github.com/atharva081106/Voice-Enabled_RAG)
 <sub>Stateful voice RAG pipeline · 17 commits</sub>
 
 Models voice-driven retrieval-augmented generation as a five-stage typed LangGraph state machine with speech transcription, safety filtering, multi-strategy Qdrant search, dual-LLM fallback, and grounding verification retries.
@@ -183,7 +183,7 @@ Models voice-driven retrieval-augmented generation as a five-stage typed LangGra
 
 <br/>
 
-### [me.atharva](https://github.com/atharva081106/me.atharva)
+### [Ma] [me.atharva](https://github.com/atharva081106/me.atharva)
 <sub>Scroll-driven portfolio · 4 commits · [Live site](https://me-atharva.vercel.app)</sub>
 
 Scroll-synced portfolio built with Next.js 15, React 19, and Lenis over a `2000vh` track playing `1,413` pre-rendered image frames across six scenes, alongside interactive project books and Web Audio sound effects.
@@ -198,7 +198,7 @@ Scroll-synced portfolio built with Next.js 15, React 19, and Lenis over a `2000v
 
 <br/>
 
-### [costomer-churn-predictor-](https://github.com/atharva081106/costomer-churn-predictor-)
+### [Cc] [costomer-churn-predictor-](https://github.com/atharva081106/costomer-churn-predictor-)
 <sub>Customer churn prediction app · 13 commits · [Render app](https://costomer-churn-predictor-2.onrender.com/)</sub>
 
 Supervised churn prediction workflow pairing EDA and a Random Forest classifier with a FastAPI prediction endpoint, an SVG risk gauge, and rule-based retention suggestions.
@@ -213,7 +213,7 @@ Supervised churn prediction workflow pairing EDA and a Random Forest classifier 
 
 <br/>
 
-### [GestureStrike](https://github.com/atharva081106/GestureStrike)
+### [Gs] [GestureStrike](https://github.com/atharva081106/GestureStrike)
 <sub>Webcam hand-gesture arcade shooter · 2 commits · 98.1 KB Python</sub>
 
 Hands-free 2D survival shooter in Pygame driven by MediaPipe webcam hand tracking, exponential cursor smoothing, a four-state enemy behavior machine, and adaptive difficulty scaling.
@@ -227,7 +227,7 @@ Hands-free 2D survival shooter in Pygame driven by MediaPipe webcam hand trackin
 </details>
 
 <a name="sec-benchmarks"></a>
-## Benchmarks
+## Assays · Benchmarks
 
 <details>
 <summary>SatQuery AI held-out evaluations and INT8 latency</summary>
@@ -338,7 +338,7 @@ Hands-free 2D survival shooter in Pygame driven by MediaPipe webcam hand trackin
 </details>
 
 <a name="sec-experience"></a>
-## Experience, open source, and education
+## Field Notes · Experience, open source, and education
 
 ### Work experience
 - **Boatigo Private Limited**, AI Engineer Intern (Remote, Sep 2026 to Nov 2026): Built and deployed StandBharat (marketing strategy generation, ad content synthesis, campaign analytics), integrated cached structured-prompt itinerary generation into a travel platform, and tuned FastAPI microservices to stay under `200 ms` reported latency.
@@ -415,6 +415,6 @@ Hands-free 2D survival shooter in Pygame driven by MediaPipe webcam hand trackin
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-3d-horizon-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/footer-3d-horizon-light.svg" />
-    <img src="./assets/footer-3d-horizon-dark.svg" width="100%" alt="3D topographic wave footer" />
+    <img src="./assets/footer-3d-horizon-dark.svg" width="100%" alt="3D desert mesa contour footer" />
   </picture>
 </div>
