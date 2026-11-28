@@ -1,16 +1,10 @@
 #!/usr/bin/env python3
 """
-Deterministic 3D Mathematical SVG Generator for atharva081106 GitHub Profile README.
+Deterministic 3D SVG Generator for atharva081106 GitHub Profile README.
 
-Generates 5 self-contained, GitHub-Camo-safe animated 3D SVGs:
-  1. assets/hero-3d-neural-core.svg   (4D->3D rotating Tesseract + inner 3D Octahedron + live telemetry HUD)
-  2. assets/contrib-3d-skyline.svg    (True 3D isometric voxel cityscape of all 371 GitHub days)
-  3. assets/stack-3d-prisms.svg       (3D isometric language monoliths + rotating radar capability sphere)
-  4. assets/projects-3d-topology.svg  (3-tier 3D isometric constellation of all 7 featured systems)
-  5. assets/footer-3d-horizon.svg     (3D perspective vanishing-point horizon grid)
-
-Optionally refreshes `data/telemetry_snapshot.json` from live GitHub endpoints when
---fetch is passed (used by `.github/workflows/telemetry.yml`).
+Palette: Quiet graphite/slate surfaces with a single muted steel-teal accent (#7aa2b8)
+and warm sandstone (#c4a476) reserved strictly for peak activity highlights.
+Zero neon glows, zero laser sweeps, zero external font dependencies.
 """
 
 from __future__ import annotations
@@ -30,22 +24,26 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "telemetry_snapshot.json"
 ASSETS_DIR = ROOT / "assets"
 
-BG_DEEP = "#07090f"
-BG_CARD = "#0b101b"
-BG_PANEL = "#0e1525"
-BORDER_SUBTLE = "#1a2742"
-BORDER_CYAN = "#22d3ee"
-CYAN = "#22d3ee"
-EMERALD = "#10b981"
-AMBER = "#f59e0b"
-CRIMSON = "#f43f5e"
-BLUE = "#3b82f6"
-TEXT_PRIMARY = "#f8fafc"
-TEXT_SECONDARY = "#94a3b8"
-TEXT_MUTED = "#64748b"
+# Subtle Graphite & Steel-Teal Ramp
+BG_OUTER = "#0b0d11"
+BG_CARD = "#11141a"
+BG_PANEL = "#151922"
+BG_SUBTILE = "#141820"
+BORDER_HAIRLINE = "#252a35"
+BORDER_STRONG = "#323948"
 
-FONT_SANS = "Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-FONT_MONO = "ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace"
+ACCENT = "#7aa2b8"        # Muted steel-teal
+ACCENT_SOFT = "#4f7285"
+ACCENT_DEEP = "#2b4250"
+PEAK_WARM = "#c4a476"     # Muted sandstone for peaks
+SAGE_LIVE = "#689f84"     # Quiet sage for live HTTP 200 status
+
+TEXT_PRIMARY = "#e6e8ec"
+TEXT_SECONDARY = "#9aa2ae"
+TEXT_MUTED = "#6d7582"
+
+FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif"
+FONT_MONO = "ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace"
 
 
 def esc(val: object) -> str:
@@ -57,7 +55,6 @@ def fetch_live_snapshot(existing: dict) -> dict:
     headers = {"User-Agent": "atharva081106-telemetry-bot"}
     token = os.environ.get("GITHUB_TOKEN")
 
-    # 1. Fetch public contribution calendar from github.com
     try:
         req = urllib.request.Request(
             f"https://github.com/users/{username}/contributions", headers=headers
@@ -117,7 +114,6 @@ def fetch_live_snapshot(existing: dict) -> dict:
     except Exception as exc:
         print(f"[warn] Could not refresh contribution calendar: {exc}")
 
-    # 2. Optionally refresh GitHub REST stats if token or quota available
     api_headers = {
         "User-Agent": "atharva081106-telemetry-bot",
         "Accept": "application/vnd.github+json",
@@ -168,7 +164,7 @@ def fetch_live_snapshot(existing: dict) -> dict:
 
 
 # =============================================================================
-# 1. HERO 4D->3D ROTATING TESSERACT + INNER OCTAHEDRON + TELEMETRY HUD
+# 1. HERO: 4D->3D WIREFRAME TESSERACT + QUIET SUMMARY PANEL
 # =============================================================================
 def build_hero_svg(snap: dict) -> str:
     contribs = snap["contributions"]
@@ -177,67 +173,50 @@ def build_hero_svg(snap: dict) -> str:
     peak_cnt = contribs["peak_day"]["count"]
     public_repos = snap.get("public_repos", 18)
 
-    # 4D Tesseract vertices: (+-1, +-1, +-1, +-1)
-    verts_4d = []
-    for i in range(16):
-        verts_4d.append(
-            (
-                1.0 if (i & 1) else -1.0,
-                1.0 if (i & 2) else -1.0,
-                1.0 if (i & 4) else -1.0,
-                1.0 if (i & 8) else -1.0,
-            )
+    verts_4d = [
+        (
+            1.0 if (i & 1) else -1.0,
+            1.0 if (i & 2) else -1.0,
+            1.0 if (i & 4) else -1.0,
+            1.0 if (i & 8) else -1.0,
         )
+        for i in range(16)
+    ]
 
-    # 32 edges of hypercube (differ in exactly 1 bit)
     edges_4d = []
     for i in range(16):
         for bit in (1, 2, 4, 8):
             j = i ^ bit
             if i < j:
-                edges_4d.append((i, j, bit == 8))  # inner-outer w-struts flagged
+                edges_4d.append((i, j, bit == 8))
 
-    # Inner 3D Octahedron (6 vertices, 8 triangular faces)
     oct_verts = [
-        (0.0, -1.05, 0.0),
-        (1.05, 0.0, 0.0),
-        (0.0, 0.0, 1.05),
-        (-1.05, 0.0, 0.0),
-        (0.0, 0.0, -1.05),
-        (0.0, 1.05, 0.0),
+        (0.0, -1.0, 0.0),
+        (1.0, 0.0, 0.0),
+        (0.0, 0.0, 1.0),
+        (-1.0, 0.0, 0.0),
+        (0.0, 0.0, -1.0),
+        (0.0, 1.0, 0.0),
     ]
     oct_faces = [
-        (0, 1, 2),
-        (0, 2, 3),
-        (0, 3, 4),
-        (0, 4, 1),
-        (5, 2, 1),
-        (5, 3, 2),
-        (5, 4, 3),
-        (5, 1, 4),
+        (0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 1),
+        (5, 2, 1), (5, 3, 2), (5, 4, 3), (5, 1, 4),
     ]
 
-    cx0, cy0 = 198.0, 198.0
-    n_frames = 49  # includes final frame == frame 0 for seamless loop
+    cx0, cy0 = 196.0, 186.0
+    n_frames = 49
 
     def project_4d_point(v4, a_xw, a_yz, a_xz):
         x, y, z, w = v4
-        # XW plane rotation (true 4D folding!)
         c, s = math.cos(a_xw), math.sin(a_xw)
         x, w = x * c - w * s, x * s + w * c
-        # YZ rotation
         c, s = math.cos(a_yz), math.sin(a_yz)
         y, z = y * c - z * s, y * s + z * c
-        # XZ rotation
         c, s = math.cos(a_xz), math.sin(a_xz)
         x, z = x * c - z * s, x * s + z * c
-        # Stereographic 4D -> 3D projection
-        w_dist = 2.65
-        scale3 = 2.05 / (w_dist - w)
+        scale3 = 2.0 / (2.7 - w)
         x3, y3, z3 = x * scale3, y * scale3, z * scale3
-        # 3D -> 2D perspective projection
-        cam_dist = 4.35
-        scale2 = 178.0 / (cam_dist - z3)
+        scale2 = 175.0 / (4.4 - z3)
         return cx0 + x3 * scale2, cy0 + y3 * scale2, z3
 
     def rotate_3d_point(v3, ax, ay):
@@ -246,232 +225,128 @@ def build_hero_svg(snap: dict) -> str:
         x, z = x * c - z * s, x * s + z * c
         c, s = math.cos(ax), math.sin(ax)
         y, z = y * c - z * s, y * s + z * c
-        cam_dist = 4.35
-        scale2 = 178.0 / (cam_dist - z)
+        scale2 = 175.0 / (4.4 - z)
         return cx0 + x * scale2, cy0 + y * scale2, (x, y, z)
 
-    # Precompute 49 frames
     v_frames = [[] for _ in range(16)]
     for fi in range(n_frames):
         t = (fi / (n_frames - 1)) * 2.0 * math.pi
         for vi, v4 in enumerate(verts_4d):
-            v_frames[vi].append(project_4d_point(v4, t, 0.42 + 0.35 * math.sin(t), t * 0.5))
+            v_frames[vi].append(project_4d_point(v4, t, 0.42 + 0.32 * math.sin(t), t * 0.5))
 
     oct_face_frames = [[] for _ in range(len(oct_faces))]
-    sat1_frames = []
-    sat2_frames = []
     for fi in range(n_frames):
         t = (fi / (n_frames - 1)) * 2.0 * math.pi
-        pts_3d = [rotate_3d_point(v, 0.45 + 0.3 * math.cos(t), -t) for v in oct_verts]
+        pts_3d = [rotate_3d_point(v, 0.45 + 0.25 * math.cos(t), -t) for v in oct_verts]
         for idx, (a, b, c_idx) in enumerate(oct_faces):
             pa, pb, pc = pts_3d[a], pts_3d[b], pts_3d[c_idx]
-            # Face normal for dynamic lighting
             ux, uy, uz = pb[2][0] - pa[2][0], pb[2][1] - pa[2][1], pb[2][2] - pa[2][2]
             vx, vy, vz = pc[2][0] - pa[2][0], pc[2][1] - pa[2][1], pc[2][2] - pa[2][2]
             nx = uy * vz - uz * vy
             ny = uz * vx - ux * vz
             nz = ux * vy - uy * vx
             norm_len = math.sqrt(nx * nx + ny * ny + nz * nz) or 1.0
-            # Light from front-top-left
             dot = (nx * -0.35 + ny * -0.45 + nz * 0.82) / norm_len
-            op = max(0.06, min(0.46, 0.14 + 0.32 * dot))
+            op = max(0.05, min(0.28, 0.08 + 0.20 * dot))
             pts_str = f"{pa[0]:.1f},{pa[1]:.1f} {pb[0]:.1f},{pb[1]:.1f} {pc[0]:.1f},{pc[1]:.1f}"
             oct_face_frames[idx].append((pts_str, op))
 
-        # Orbiting 3D satellites along tilted elliptical paths
-        s1x = cx0 + 154 * math.cos(t)
-        s1y = cy0 + 46 * math.sin(t) - 24 * math.cos(t)
-        s2x = cx0 + 136 * math.cos(-t + 1.2)
-        s2y = cy0 + 52 * math.sin(-t + 1.2) + 28 * math.cos(-t + 1.2)
-        sat1_frames.append((s1x, s1y))
-        sat2_frames.append((s2x, s2y))
-
-    # Build SMIL elements for octahedron faces
     oct_svg = []
     for idx, frames in enumerate(oct_face_frames):
         pts_vals = ";".join(f[0] for f in frames)
         op_vals = ";".join(f"{f[1]:.2f}" for f in frames)
-        fill = CRIMSON if idx % 2 == 0 else CYAN
+        fill = ACCENT if idx % 2 == 0 else "#495466"
         oct_svg.append(
             f'<polygon points="{frames[0][0]}" fill="{fill}" fill-opacity="{frames[0][1]:.2f}" '
-            f'stroke="#f8fafc" stroke-opacity="0.42" stroke-width="0.9">'
-            f'<animate attributeName="points" values="{pts_vals}" dur="14s" repeatCount="indefinite"/>'
-            f'<animate attributeName="fill-opacity" values="{op_vals}" dur="14s" repeatCount="indefinite"/>'
+            f'stroke="#9aa2ae" stroke-opacity="0.30" stroke-width="0.8">'
+            f'<animate attributeName="points" values="{pts_vals}" dur="18s" repeatCount="indefinite"/>'
+            f'<animate attributeName="fill-opacity" values="{op_vals}" dur="18s" repeatCount="indefinite"/>'
             f"</polygon>"
         )
 
-    # Build SMIL elements for 32 tesseract edges
     edge_svg = []
     for i, j, is_w in edges_4d:
         x1_vals = ";".join(f"{v_frames[i][fi][0]:.1f}" for fi in range(n_frames))
         y1_vals = ";".join(f"{v_frames[i][fi][1]:.1f}" for fi in range(n_frames))
         x2_vals = ";".join(f"{v_frames[j][fi][0]:.1f}" for fi in range(n_frames))
         y2_vals = ";".join(f"{v_frames[j][fi][1]:.1f}" for fi in range(n_frames))
-        stroke = "#38bdf8" if is_w else ("#22d3ee" if (i & 8) else "#818cf8")
-        opacity = "0.52" if is_w else ("0.88" if (i & 8) else "0.45")
-        width = "1.1" if is_w else ("1.55" if (i & 8) else "1.05")
+        stroke = "#506478" if is_w else (ACCENT if (i & 8) else "#3c4657")
+        opacity = "0.52" if is_w else ("0.85" if (i & 8) else "0.42")
+        width = "0.95" if is_w else ("1.35" if (i & 8) else "0.95")
         edge_svg.append(
             f'<line x1="{v_frames[i][0][0]:.1f}" y1="{v_frames[i][0][1]:.1f}" '
             f'x2="{v_frames[j][0][0]:.1f}" y2="{v_frames[j][0][1]:.1f}" '
             f'stroke="{stroke}" stroke-opacity="{opacity}" stroke-width="{width}" stroke-linecap="round">'
-            f'<animate attributeName="x1" values="{x1_vals}" dur="14s" repeatCount="indefinite"/>'
-            f'<animate attributeName="y1" values="{y1_vals}" dur="14s" repeatCount="indefinite"/>'
-            f'<animate attributeName="x2" values="{x2_vals}" dur="14s" repeatCount="indefinite"/>'
-            f'<animate attributeName="y2" values="{y2_vals}" dur="14s" repeatCount="indefinite"/>'
+            f'<animate attributeName="x1" values="{x1_vals}" dur="18s" repeatCount="indefinite"/>'
+            f'<animate attributeName="y1" values="{y1_vals}" dur="18s" repeatCount="indefinite"/>'
+            f'<animate attributeName="x2" values="{x2_vals}" dur="18s" repeatCount="indefinite"/>'
+            f'<animate attributeName="y2" values="{y2_vals}" dur="18s" repeatCount="indefinite"/>'
             f"</line>"
         )
 
-    # Build SMIL elements for 16 tesseract vertices
     node_svg = []
     for vi in range(16):
         cx_vals = ";".join(f"{v_frames[vi][fi][0]:.1f}" for fi in range(n_frames))
         cy_vals = ";".join(f"{v_frames[vi][fi][1]:.1f}" for fi in range(n_frames))
-        r_vals = ";".join(
-            f"{max(1.8, min(4.3, 2.8 + 0.85 * v_frames[vi][fi][2])):.1f}"
-            for fi in range(n_frames)
-        )
-        col = "#22d3ee" if (vi & 8) else "#f43f5e"
+        col = ACCENT if (vi & 8) else "#7c8696"
         node_svg.append(
-            f'<circle cx="{v_frames[vi][0][0]:.1f}" cy="{v_frames[vi][0][1]:.1f}" r="3.0" '
-            f'fill="{col}" stroke="#07090f" stroke-width="0.9">'
-            f'<animate attributeName="cx" values="{cx_vals}" dur="14s" repeatCount="indefinite"/>'
-            f'<animate attributeName="cy" values="{cy_vals}" dur="14s" repeatCount="indefinite"/>'
-            f'<animate attributeName="r" values="{r_vals}" dur="14s" repeatCount="indefinite"/>'
+            f'<circle cx="{v_frames[vi][0][0]:.1f}" cy="{v_frames[vi][0][1]:.1f}" r="2.4" '
+            f'fill="{col}" stroke="{BG_CARD}" stroke-width="0.8">'
+            f'<animate attributeName="cx" values="{cx_vals}" dur="18s" repeatCount="indefinite"/>'
+            f'<animate attributeName="cy" values="{cy_vals}" dur="18s" repeatCount="indefinite"/>'
             f"</circle>"
         )
 
-    s1x_vals = ";".join(f"{p[0]:.1f}" for p in sat1_frames)
-    s1y_vals = ";".join(f"{p[1]:.1f}" for p in sat1_frames)
-    s2x_vals = ";".join(f"{p[0]:.1f}" for p in sat2_frames)
-    s2y_vals = ";".join(f"{p[1]:.1f}" for p in sat2_frames)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 368" width="960" height="368" role="img" aria-label="Atharva Upendra Wani profile overview and rotating 4D wireframe">
+  <rect width="960" height="368" rx="14" fill="{BG_CARD}" stroke="{BORDER_HAIRLINE}" stroke-width="1"/>
 
-    # Subtle background blueprint grid lines
-    grid_lines = []
-    for gx in range(0, 961, 40):
-        grid_lines.append(f'<line x1="{gx}" y1="0" x2="{gx}" y2="390" stroke="#111c33" stroke-width="0.6"/>')
-    for gy in range(0, 391, 40):
-        grid_lines.append(f'<line x1="0" y1="{gy}" x2="960" y2="{gy}" stroke="#111c33" stroke-width="0.6"/>')
+  <!-- Quiet orbital reference circles -->
+  <ellipse cx="{cx0}" cy="{cy0}" rx="146" ry="44" transform="rotate(-10 {cx0} {cy0})" fill="none" stroke="#1f2530" stroke-width="0.9"/>
+  <ellipse cx="{cx0}" cy="{cy0}" rx="124" ry="46" transform="rotate(14 {cx0} {cy0})" fill="none" stroke="#1c212b" stroke-width="0.9" stroke-dasharray="3 4"/>
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" role="img" aria-label="Atharva Upendra Wani 3D Neural Tesseract and Verified Engineering Telemetry">
-  <defs>
-    <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#060810"/>
-      <stop offset="55%" stop-color="#0b1120"/>
-      <stop offset="100%" stop-color="#080c17"/>
-    </linearGradient>
-    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28"/>
-      <stop offset="55%" stop-color="#f43f5e" stop-opacity="0.09"/>
-      <stop offset="100%" stop-color="#07090f" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="scanSweep" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="accentRule" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#22d3ee"/>
-      <stop offset="50%" stop-color="#10b981"/>
-      <stop offset="100%" stop-color="#f43f5e"/>
-    </linearGradient>
-    <clipPath id="hudClip">
-      <rect x="12" y="12" width="936" height="366" rx="16"/>
-    </clipPath>
-  </defs>
+  <!-- 3D Inner Octahedron & 4D Tesseract Wireframe -->
+  {"".join(oct_svg)}
+  {"".join(edge_svg)}
+  {"".join(node_svg)}
 
-  <rect width="960" height="390" rx="18" fill="#05070d"/>
-  <g clip-path="url(#hudClip)">
-    <rect x="12" y="12" width="936" height="366" fill="url(#heroBg)"/>
-    {"".join(grid_lines)}
+  <text x="196" y="340" font-family="{FONT_MONO}" font-size="10" fill="{TEXT_MUTED}" text-anchor="middle">4D stereographic wireframe</text>
 
-    <!-- Core holographic glow behind 4D tesseract -->
-    <circle cx="{cx0}" cy="{cy0}" r="165" fill="url(#coreGlow)"/>
+  <!-- Vertical hairline separator -->
+  <line x1="392" y1="28" x2="392" y2="340" stroke="{BORDER_HAIRLINE}" stroke-width="1"/>
 
-    <!-- Orbital tilted ellipses -->
-    <ellipse cx="{cx0}" cy="{cy0}" rx="156" ry="48" transform="rotate(-9 {cx0} {cy0})" fill="none" stroke="#1e3a5f" stroke-width="1" stroke-dasharray="4 4"/>
-    <ellipse cx="{cx0}" cy="{cy0}" rx="139" ry="54" transform="rotate(11 {cx0} {cy0})" fill="none" stroke="#3b1d36" stroke-width="1" stroke-dasharray="3 5"/>
+  <!-- Right editorial summary -->
+  <text x="424" y="56" font-family="{FONT_MONO}" font-size="11.5" fill="{ACCENT}">Pune, India</text>
+  <text x="424" y="92" font-family="{FONT_SANS}" font-size="28" font-weight="600" fill="{TEXT_PRIMARY}">Atharva Upendra Wani</text>
+  <text x="424" y="118" font-family="{FONT_SANS}" font-size="14" fill="{TEXT_SECONDARY}">AI and ML Engineer · Agentic systems, multimodal vision, FastAPI</text>
+  <text x="424" y="140" font-family="{FONT_SANS}" font-size="12.5" fill="{TEXT_MUTED}">B.Tech AI/ML (8.90 CGPA) · IIT Madras BS Data Science · Ex-Boatigo AI Intern</text>
 
-    <!-- Inner 3D shaded octahedron -->
-    {"".join(oct_svg)}
+  <line x1="424" y1="162" x2="928" y2="162" stroke="{BORDER_HAIRLINE}" stroke-width="1"/>
 
-    <!-- 4D->3D->2D rotating tesseract edges and vertices -->
-    {"".join(edge_svg)}
-    {"".join(node_svg)}
+  <!-- 2x2 Quiet Metric Grid -->
+  <rect x="424" y="180" width="244" height="72" rx="8" fill="{BG_PANEL}" stroke="{BORDER_HAIRLINE}" stroke-width="1"/>
+  <text x="440" y="210" font-family="{FONT_MONO}" font-size="22" font-weight="600" fill="{TEXT_PRIMARY}">{total_contribs}</text>
+  <text x="440" y="228" font-family="{FONT_SANS}" font-size="11.5" fill="{TEXT_SECONDARY}">Contributions (12 months)</text>
+  <text x="440" y="242" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">{active_days} active days · peak {peak_cnt}/day</text>
 
-    <!-- Orbiting satellites -->
-    <circle cx="{sat1_frames[0][0]:.1f}" cy="{sat1_frames[0][1]:.1f}" r="4.2" fill="{AMBER}">
-      <animate attributeName="cx" values="{s1x_vals}" dur="14s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="{s1y_vals}" dur="14s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="{sat2_frames[0][0]:.1f}" cy="{sat2_frames[0][1]:.1f}" r="3.6" fill="{EMERALD}">
-      <animate attributeName="cx" values="{s2x_vals}" dur="14s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="{s2y_vals}" dur="14s" repeatCount="indefinite"/>
-    </circle>
+  <rect x="684" y="180" width="244" height="72" rx="8" fill="{BG_PANEL}" stroke="{BORDER_HAIRLINE}" stroke-width="1"/>
+  <text x="700" y="210" font-family="{FONT_MONO}" font-size="22" font-weight="600" fill="{TEXT_PRIMARY}">477</text>
+  <text x="700" y="228" font-family="{FONT_SANS}" font-size="11.5" fill="{TEXT_SECONDARY}">Verified pytest cases</text>
+  <text x="700" y="242" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">389 NeoForge · 81 SatQuery · 7 Ops</text>
 
-    <!-- Left stage metadata footer -->
-    <text x="34" y="348" font-family="{FONT_MONO}" font-size="10.5" fill="{TEXT_MUTED}" letter-spacing="1.2">4D TESSERACT // REAL-TIME SMIL PROJECTION</text>
-    <text x="34" y="364" font-family="{FONT_MONO}" font-size="10" fill="{CYAN}" opacity="0.85">VERTEX-LOCK: 16 NODES · 32 STRUTS · ZERO-JS</text>
+  <rect x="424" y="266" width="244" height="72" rx="8" fill="{BG_PANEL}" stroke="{BORDER_HAIRLINE}" stroke-width="1"/>
+  <text x="440" y="296" font-family="{FONT_MONO}" font-size="22" font-weight="600" fill="{ACCENT}">&lt; 200 ms</text>
+  <text x="440" y="314" font-family="{FONT_SANS}" font-size="11.5" fill="{TEXT_SECONDARY}">FastAPI &amp; ONNX latency</text>
+  <text x="440" y="328" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">Boatigo API · 3.4 ms SatQuery INT8</text>
 
-    <!-- Animated vertical telemetry scan beam -->
-    <rect x="-120" y="12" width="120" height="366" fill="url(#scanSweep)">
-      <animate attributeName="x" values="-120;960" dur="8s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-
-  <!-- Outer neon chamfer frame -->
-  <rect x="12" y="12" width="936" height="366" rx="16" fill="none" stroke="#1e293b" stroke-width="1.2"/>
-  <path d="M12,44 L12,24 Q12,12 24,12 L52,12" fill="none" stroke="{CYAN}" stroke-width="2.2"/>
-  <path d="M908,12 L936,12 Q948,12 948,24 L948,44" fill="none" stroke="{CYAN}" stroke-width="2.2"/>
-  <path d="M12,346 L12,366 Q12,378 24,378 L52,378" fill="none" stroke="{CRIMSON}" stroke-width="2.2"/>
-  <path d="M908,378 L936,378 Q948,378 948,366 L948,346" fill="none" stroke="{CRIMSON}" stroke-width="2.2"/>
-
-  <!-- RIGHT PANEL: IDENTITY & PROOF TELEMETRY HUD -->
-  <rect x="406" y="30" width="520" height="330" rx="12" fill="#090e1a" fill-opacity="0.86" stroke="#1e2d4a" stroke-width="1"/>
-
-  <!-- Status Pill -->
-  <rect x="424" y="46" width="466" height="24" rx="12" fill="#0f172a" stroke="#1e3a5f" stroke-width="1"/>
-  <circle cx="439" cy="58" r="4" fill="{EMERALD}">
-    <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite"/>
-  </circle>
-  <text x="451" y="61.5" font-family="{FONT_MONO}" font-size="10.2" fill="{EMERALD}" letter-spacing="0.7">VERIFIED TELEMETRY // PUNE, IN // SHIPPING AGENTIC AI</text>
-
-  <!-- Main Name & Role -->
-  <text x="424" y="106" font-family="{FONT_SANS}" font-size="30" font-weight="800" fill="{TEXT_PRIMARY}" letter-spacing="0.8">ATHARVA UPENDRA WANI</text>
-  <text x="424" y="130" font-family="{FONT_MONO}" font-size="12.5" font-weight="600" fill="{CYAN}" letter-spacing="0.6">AI / ML ENGINEER · AGENTIC SYSTEMS · MULTIMODAL GEOAI</text>
-  <text x="424" y="151" font-family="{FONT_SANS}" font-size="12" fill="{TEXT_SECONDARY}">B.Tech AI/ML (8.90 CGPA) × IIT Madras BS Data Science · Ex-Boatigo AI Intern</text>
-
-  <!-- Accent divider -->
-  <rect x="424" y="166" width="484" height="2" rx="1" fill="url(#accentRule)" opacity="0.85"/>
-
-  <!-- 2x2 Proof Stat Cards -->
-  <!-- Card 1 -->
-  <rect x="424" y="182" width="236" height="74" rx="9" fill="#0d1526" stroke="#1d3557" stroke-width="1"/>
-  <text x="438" y="212" font-family="{FONT_MONO}" font-size="23" font-weight="800" fill="{CYAN}">{total_contribs}</text>
-  <text x="438" y="230" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{TEXT_PRIMARY}" letter-spacing="0.8">CONTRIBUTIONS (12M)</text>
-  <text x="438" y="245" font-family="{FONT_MONO}" font-size="9.2" fill="{TEXT_MUTED}">{active_days} active days · {peak_cnt} peak/day</text>
-
-  <!-- Card 2 -->
-  <rect x="672" y="182" width="238" height="74" rx="9" fill="#0d1526" stroke="#164e3f" stroke-width="1"/>
-  <text x="686" y="212" font-family="{FONT_MONO}" font-size="23" font-weight="800" fill="{EMERALD}">477</text>
-  <text x="686" y="230" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{TEXT_PRIMARY}" letter-spacing="0.8">AUDITED PYTEST CASES</text>
-  <text x="686" y="245" font-family="{FONT_MONO}" font-size="9" fill="{TEXT_MUTED}">389 NeoForge · 81 SatQuery · 7 Ops</text>
-
-  <!-- Card 3 -->
-  <rect x="424" y="268" width="236" height="74" rx="9" fill="#0d1526" stroke="#4c3312" stroke-width="1"/>
-  <text x="438" y="298" font-family="{FONT_MONO}" font-size="23" font-weight="800" fill="{AMBER}">&lt;200ms</text>
-  <text x="438" y="316" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{TEXT_PRIMARY}" letter-spacing="0.8">PROD FASTAPI &amp; ONNX</text>
-  <text x="438" y="331" font-family="{FONT_MONO}" font-size="9.2" fill="{TEXT_MUTED}">Boatigo &lt;200ms · SatQuery 3.4ms</text>
-
-  <!-- Card 4 -->
-  <rect x="672" y="268" width="238" height="74" rx="9" fill="#0d1526" stroke="#4c1d31" stroke-width="1"/>
-  <text x="686" y="298" font-family="{FONT_MONO}" font-size="23" font-weight="800" fill="{CRIMSON}">{public_repos} / 3</text>
-  <text x="686" y="316" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{TEXT_PRIMARY}" letter-spacing="0.8">PUBLIC REPOS / LIVE APPS</text>
-  <text x="686" y="331" font-family="{FONT_MONO}" font-size="9.2" fill="{TEXT_MUTED}">me.atharva · SatQuery · NeoForge</text>
+  <rect x="684" y="266" width="244" height="72" rx="8" fill="{BG_PANEL}" stroke="{BORDER_HAIRLINE}" stroke-width="1"/>
+  <text x="700" y="296" font-family="{FONT_MONO}" font-size="22" font-weight="600" fill="{TEXT_PRIMARY}">{public_repos} / 3</text>
+  <text x="700" y="314" font-family="{FONT_SANS}" font-size="11.5" fill="{TEXT_SECONDARY}">Public repos / live apps</text>
+  <text x="700" y="328" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">me.atharva · SatQuery · NeoForge</text>
 </svg>'''
 
 
 # =============================================================================
-# 2. TRUE 3D ISOMETRIC CONTRIBUTION SKYLINE (371 DAYS, BACK-TO-FRONT PAINTER)
+# 2. 3D ISOMETRIC CONTRIBUTION SKYLINE (SUBTLE SLATE -> STEEL-TEAL -> SANDSTONE)
 # =============================================================================
 def build_contrib_skyline_svg(snap: dict) -> str:
     contribs = snap["contributions"]
@@ -482,69 +357,42 @@ def build_contrib_skyline_svg(snap: dict) -> str:
     peak = contribs["peak_day"]
     monthly = contribs["monthly"]
 
-    # Map days onto 53 weeks x 7 days matrix
-    # GitHub contributions starts on a Sunday (week 0, day 0)
-    grid = []
-    for idx, item in enumerate(daily):
-        w = idx // 7
-        d = idx % 7
-        grid.append((w, d, item["date"], item["count"]))
-
+    grid = [(idx // 7, idx % 7, item["date"], item["count"]) for idx, item in enumerate(daily)]
     max_w = max((g[0] for g in grid), default=52)
 
-    # Isometric tile dimensions chosen to span ~830px cleanly in 960x435
-    dx = 7.4   # half-width step along week axis
-    dy = 4.25  # half-height step
-    # Anchor origin so entire 53x7 diamond + 140px peak tower stays inside viewBox
-    # Center of grid: w=26, d=3
-    # Let iso(w, d) = (ox + (w - d) * dx_w + ..., ...)
-    # Standard iso: x = ox + (w - d) * 7.6, y = oy + (w + d) * 4.2
-    # Wait: 53 weeks makes (w-d) range [-6..52] (width ~58*7.6=440) and (w+d) range [0..58] (height ~243).
-    # Better! Tilt angle slightly wider horizontally (like a sleek 3D terrace!) so it fills 960px wide:
-    # x = ox + w * 13.8 - d * 11.5
-    # y = oy + w * 2.1 + d * 13.2
-    ox = 112.0
-    oy = 158.0
+    ox, oy = 112.0, 152.0
     wx, wy = 13.8, 1.9
     ux, uy = -11.0, 11.4
 
     def iso_pt(w: float, d: float, h: float = 0.0) -> tuple[float, float]:
-        x = ox + w * wx + d * ux
-        y = oy + w * wy + d * uy - h
-        return x, y
+        return ox + w * wx + d * ux, oy + w * wy + d * uy - h
 
     def prism_height(cnt: int) -> float:
         if cnt <= 0:
             return 0.0
-        return 6.0 + 10.6 * (cnt ** 0.56)
+        return 6.0 + 10.4 * (cnt ** 0.56)
 
     def prism_colors(cnt: int) -> tuple[str, str, str, str]:
-        # returns (top, left, right, stroke)
+        # Cohesive slate -> steel-teal -> warm sandstone for top spikes
         if cnt <= 0:
-            return "#0c1424", "#090f1c", "#0e172a", "#17253e"
+            return "#141820", "#11151d", "#141820", "#1e2430"
         if cnt <= 3:
-            return "#10b981", "#047857", "#065f46", "#34d399"
+            return "#334d5c", "#263a45", "#1e2e37", "#446578"
         if cnt <= 11:
-            return "#22d3ee", "#0891b2", "#0e7490", "#67e8f9"
+            return "#4c758a", "#3a5b6b", "#2d4754", "#6596b0"
         if cnt <= 29:
-            return "#fbbf24", "#d97706", "#b45309", "#fde68a"
-        return "#fb7185", "#e11d48", "#9f1239", "#fda4af"
+            return "#73a0b8", "#587c8f", "#446170", "#8fbcd4"
+        return "#c4a476", "#997f5b", "#786347", "#dbc095"
 
-    # Sort back-to-front by depth (w + d) or strictly by (d, w) for tilted iso:
-    # Since both wy > 0 and uy > 0, painter's order is ascending (w*wy + d*uy), i.e., ascending d then w!
     grid_sorted = sorted(grid, key=lambda g: (g[1], g[0]))
-
     prisms = []
     peak_top_xy = None
-    nov26_top_xy = None
     sep_anchor_xy = None
 
-    pad = 0.14  # small gap between prisms for crisp 3D separation
+    pad = 0.14
     for w, d, dt, cnt in grid_sorted:
         h = prism_height(cnt)
         top_c, left_c, right_c, stroke_c = prism_colors(cnt)
-
-        # Base footprint corners (counter-clockwise: back, right, front, left)
         p_back = iso_pt(w + pad, d + pad, h)
         p_right = iso_pt(w + 1 - pad, d + pad, h)
         p_front = iso_pt(w + 1 - pad, d + 1 - pad, h)
@@ -552,56 +400,35 @@ def build_contrib_skyline_svg(snap: dict) -> str:
 
         if h <= 0.1:
             pts = f"{p_back[0]:.1f},{p_back[1]:.1f} {p_right[0]:.1f},{p_right[1]:.1f} {p_front[0]:.1f},{p_front[1]:.1f} {p_left[0]:.1f},{p_left[1]:.1f}"
-            prisms.append(
-                f'<polygon points="{pts}" fill="{top_c}" stroke="{stroke_c}" stroke-width="0.45"/>'
-            )
+            prisms.append(f'<polygon points="{pts}" fill="{top_c}" stroke="{stroke_c}" stroke-width="0.45"/>')
             continue
 
         b_right = iso_pt(w + 1 - pad, d + pad, 0)
         b_front = iso_pt(w + 1 - pad, d + 1 - pad, 0)
         b_left = iso_pt(w + pad, d + 1 - pad, 0)
 
-        # Left-facing wall (p_left -> p_front -> b_front -> b_left)
         left_pts = f"{p_left[0]:.1f},{p_left[1]:.1f} {p_front[0]:.1f},{p_front[1]:.1f} {b_front[0]:.1f},{b_front[1]:.1f} {b_left[0]:.1f},{b_left[1]:.1f}"
-        # Right-facing wall (p_front -> p_right -> b_right -> b_front)
         right_pts = f"{p_front[0]:.1f},{p_front[1]:.1f} {p_right[0]:.1f},{p_right[1]:.1f} {b_right[0]:.1f},{b_right[1]:.1f} {b_front[0]:.1f},{b_front[1]:.1f}"
-        # Top cap
         top_pts = f"{p_back[0]:.1f},{p_back[1]:.1f} {p_right[0]:.1f},{p_right[1]:.1f} {p_front[0]:.1f},{p_front[1]:.1f} {p_left[0]:.1f},{p_left[1]:.1f}"
 
         prisms.append(
-            f'<polygon points="{left_pts}" fill="{left_c}" stroke="#060911" stroke-width="0.4"/>'
-            f'<polygon points="{right_pts}" fill="{right_c}" stroke="#060911" stroke-width="0.4"/>'
-            f'<polygon points="{top_pts}" fill="{top_c}" stroke="{stroke_c}" stroke-width="0.65"/>'
+            f'<polygon points="{left_pts}" fill="{left_c}" stroke="{BG_CARD}" stroke-width="0.4"/>'
+            f'<polygon points="{right_pts}" fill="{right_c}" stroke="{BG_CARD}" stroke-width="0.4"/>'
+            f'<polygon points="{top_pts}" fill="{top_c}" stroke="{stroke_c}" stroke-width="0.55"/>'
         )
 
         cx_top = (p_back[0] + p_front[0]) * 0.5
         cy_top = (p_back[1] + p_front[1]) * 0.5
         if dt == peak["date"]:
             peak_top_xy = (cx_top, cy_top)
-        if dt == "2026-11-26":
-            nov26_top_xy = (cx_top, cy_top)
         if dt.startswith("2026-09") and cnt >= 25 and sep_anchor_xy is None:
             sep_anchor_xy = (cx_top, cy_top, dt, cnt)
 
-    # Fallback anchors if dates shift in future auto-runs
     if not peak_top_xy:
         peak_top_xy = iso_pt(max_w - 2, 0, 100)
     if not sep_anchor_xy:
         sep_anchor_xy = (*iso_pt(42, 3, 70), "2026-09", monthly.get("2026-09", 0))
 
-    # Animated laser scan slice sweeping along w = 0 -> max_w
-    scan_frames = []
-    for step in range(25):
-        sw = (step / 24.0) * max_w
-        sp0 = iso_pt(sw, -0.4, 0)
-        sp1 = iso_pt(sw, 7.2, 0)
-        sp2 = iso_pt(sw, 7.2, 130)
-        sp3 = iso_pt(sw, -0.4, 130)
-        scan_frames.append(
-            f"{sp0[0]:.1f},{sp0[1]:.1f} {sp1[0]:.1f},{sp1[1]:.1f} {sp2[0]:.1f},{sp2[1]:.1f} {sp3[0]:.1f},{sp3[1]:.1f}"
-        )
-
-    # Month axis labels along front edge (d = 7.45)
     month_labels = []
     seen_m = set()
     for w, d, dt, _ in grid:
@@ -609,95 +436,64 @@ def build_contrib_skyline_svg(snap: dict) -> str:
             ym = dt[:7]
             if ym not in seen_m and int(dt[8:10]) <= 10:
                 seen_m.add(ym)
-                mx, my = iso_pt(w + 0.4, 7.75, 0)
-                lbl = datetime.strptime(ym, "%Y-%m").strftime("%b").upper()
+                mx, my = iso_pt(w + 0.4, 7.8, 0)
+                lbl = datetime.strptime(ym, "%Y-%m").strftime("%b")
                 month_labels.append(
                     f'<text x="{mx:.1f}" y="{my:.1f}" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}" text-anchor="middle">{lbl}</text>'
                 )
 
     sep_total = monthly.get("2026-09", max(monthly.values()) if monthly else 0)
     nov_total = monthly.get("2026-11", 0)
-
     px, py = peak_top_xy
     sx, sy = sep_anchor_xy[0], sep_anchor_xy[1]
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" role="img" aria-label="3D Isometric GitHub Contribution Skyline showing {total} contributions across 371 days">
-  <defs>
-    <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#060810"/>
-      <stop offset="100%" stop-color="#0b1120"/>
-    </linearGradient>
-    <linearGradient id="laserGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
-      <stop offset="65%" stop-color="#22d3ee" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.32"/>
-    </linearGradient>
-  </defs>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 436" width="960" height="436" role="img" aria-label="Isometric 3D view of {total} GitHub contributions across 371 days">
+  <rect width="960" height="436" rx="14" fill="{BG_CARD}" stroke="{BORDER_HAIRLINE}" stroke-width="1"/>
 
-  <rect width="960" height="450" rx="18" fill="#05070d"/>
-  <rect x="12" y="12" width="936" height="426" rx="16" fill="url(#skyBg)" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="32" y="42" font-family="{FONT_SANS}" font-size="18" font-weight="600" fill="{TEXT_PRIMARY}">Contributions over the last 12 months</text>
+  <text x="32" y="61" font-family="{FONT_MONO}" font-size="11" fill="{TEXT_MUTED}">371 days (53 × 7 isometric grid) · height scaled by daily count</text>
+  <text x="928" y="42" font-family="{FONT_MONO}" font-size="10.5" fill="{TEXT_MUTED}" text-anchor="end">github.com/users/atharva081106/contributions</text>
 
-  <!-- Header -->
-  <text x="34" y="44" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{CYAN}" letter-spacing="1.2">01 // GITHUB TELEMETRY (371 DAYS · 53×7 ISOMETRIC VOXELS)</text>
-  <text x="34" y="70" font-family="{FONT_SANS}" font-size="22" font-weight="800" fill="{TEXT_PRIMARY}">3D Commit &amp; Activity Skyline</text>
-  <text x="926" y="44" font-family="{FONT_MONO}" font-size="10" fill="{EMERALD}" text-anchor="end">SOURCE: github.com/users/atharva081106/contributions</text>
+  <polygon points="{iso_pt(0,0)[0]:.1f},{iso_pt(0,0)[1]:.1f} {iso_pt(max_w+1,0)[0]:.1f},{iso_pt(max_w+1,0)[1]:.1f} {iso_pt(max_w+1,7)[0]:.1f},{iso_pt(max_w+1,7)[1]:.1f} {iso_pt(0,7)[0]:.1f},{iso_pt(0,7)[1]:.1f}" fill="#0e1117" stroke="{BORDER_HAIRLINE}" stroke-width="1"/>
 
-  <!-- Subtle floor bounding diamond -->
-  <polygon points="{iso_pt(0,0)[0]:.1f},{iso_pt(0,0)[1]:.1f} {iso_pt(max_w+1,0)[0]:.1f},{iso_pt(max_w+1,0)[1]:.1f} {iso_pt(max_w+1,7)[0]:.1f},{iso_pt(max_w+1,7)[1]:.1f} {iso_pt(0,7)[0]:.1f},{iso_pt(0,7)[1]:.1f}" fill="#070b14" stroke="#182640" stroke-width="1"/>
-
-  <!-- 3D Isometric Voxels -->
-  <g>
-    {"".join(prisms)}
-  </g>
-
-  <!-- Animated Laser Scan Plane -->
-  <polygon points="{scan_frames[0]}" fill="url(#laserGrad)" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="0.9">
-    <animate attributeName="points" values="{";".join(scan_frames)}" dur="11s" repeatCount="indefinite"/>
-  </polygon>
-
-  <!-- Month Labels -->
+  <g>{"".join(prisms)}</g>
   {"".join(month_labels)}
 
-  <!-- Peak Day Callout Beacon -->
-  <circle cx="{px:.1f}" cy="{py:.1f}" r="4.5" fill="#fb7185" stroke="#fff" stroke-width="1.2">
-    <animate attributeName="r" values="4;7;4" dur="2.4s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="1;0.55;1" dur="2.4s" repeatCount="indefinite"/>
-  </circle>
-  <polyline points="{px:.1f},{py:.1f} {px-22:.1f},{py-24:.1f} {px-185:.1f},{py-24:.1f}" fill="none" stroke="{CRIMSON}" stroke-width="1.2"/>
-  <rect x="{px-212:.1f}" y="{py-44:.1f}" width="186" height="22" rx="5" fill="#180b14" stroke="{CRIMSON}" stroke-width="1"/>
-  <text x="{px-119:.1f}" y="{py-29.5:.1f}" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="#fda4af" text-anchor="middle">PEAK {peak["date"]}: {peak["count"]} CONTRIBS</text>
+  <!-- Peak day callout -->
+  <circle cx="{px:.1f}" cy="{py:.1f}" r="3.2" fill="{PEAK_WARM}" stroke="{BG_CARD}" stroke-width="1"/>
+  <polyline points="{px:.1f},{py:.1f} {px-20:.1f},{py-22:.1f} {px-178:.1f},{py-22:.1f}" fill="none" stroke="{PEAK_WARM}" stroke-opacity="0.75" stroke-width="1"/>
+  <rect x="{px-198:.1f}" y="{py-41:.1f}" width="174" height="20" rx="4" fill="{BG_PANEL}" stroke="{BORDER_STRONG}" stroke-width="1"/>
+  <text x="{px-111:.1f}" y="{py-27.5:.1f}" font-family="{FONT_MONO}" font-size="9.5" fill="{PEAK_WARM}" text-anchor="middle">Peak {peak["date"]}: {peak["count"]}</text>
 
-  <!-- September Surge Callout -->
-  <circle cx="{sx:.1f}" cy="{sy:.1f}" r="3.5" fill="{AMBER}"/>
-  <polyline points="{sx:.1f},{sy:.1f} {sx-22:.1f},{sy-42:.1f} {sx-175:.1f},{sy-42:.1f}" fill="none" stroke="{AMBER}" stroke-width="1.1"/>
-  <rect x="{sx-198:.1f}" y="{sy-62:.1f}" width="174" height="22" rx="5" fill="#171107" stroke="{AMBER}" stroke-width="1"/>
-  <text x="{sx-111:.1f}" y="{sy-47.5:.1f}" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="#fde68a" text-anchor="middle">SEP '26 SURGE: {sep_total} CONTRIBS</text>
+  <!-- September surge callout -->
+  <circle cx="{sx:.1f}" cy="{sy:.1f}" r="3" fill="{ACCENT}"/>
+  <polyline points="{sx:.1f},{sy:.1f} {sx-18:.1f},{sy-40:.1f} {sx-166:.1f},{sy-40:.1f}" fill="none" stroke="{ACCENT}" stroke-opacity="0.7" stroke-width="1"/>
+  <rect x="{sx-184:.1f}" y="{sy-59:.1f}" width="160" height="20" rx="4" fill="{BG_PANEL}" stroke="{BORDER_STRONG}" stroke-width="1"/>
+  <text x="{sx-104:.1f}" y="{sy-45.5:.1f}" font-family="{FONT_MONO}" font-size="9.5" fill="{ACCENT}" text-anchor="middle">Sep 2026: {sep_total} contribs</text>
 
-  <!-- Bottom Verified Metrics Bar -->
-  <rect x="30" y="384" width="900" height="40" rx="9" fill="#0d1526" stroke="#1e2d4a" stroke-width="1"/>
-  <text x="50" y="408.5" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{CYAN}">12M TOTAL: {total}</text>
-  <text x="215" y="408.5" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{EMERALD}">ACTIVE DAYS: {active_days}/371</text>
-  <text x="415" y="408.5" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{AMBER}">BEST STREAK: {best_streak}D</text>
-  <text x="580" y="408.5" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{CRIMSON}">NOV '26: {nov_total}</text>
+  <!-- Quiet footer bar -->
+  <rect x="32" y="376" width="896" height="36" rx="7" fill="{BG_PANEL}" stroke="{BORDER_HAIRLINE}" stroke-width="1"/>
+  <text x="50" y="398" font-family="{FONT_MONO}" font-size="11" fill="{TEXT_PRIMARY}">Total: {total}</text>
+  <text x="175" y="398" font-family="{FONT_MONO}" font-size="11" fill="{TEXT_SECONDARY}">Active days: {active_days}/371</text>
+  <text x="355" y="398" font-family="{FONT_MONO}" font-size="11" fill="{TEXT_SECONDARY}">Longest streak: {best_streak}d</text>
+  <text x="530" y="398" font-family="{FONT_MONO}" font-size="11" fill="{TEXT_SECONDARY}">Nov 2026: {nov_total}</text>
 
-  <!-- Legend swatches -->
-  <rect x="748" y="398" width="11" height="11" rx="2" fill="#0c1424" stroke="#223354"/>
-  <rect x="765" y="398" width="11" height="11" rx="2" fill="#10b981"/>
-  <rect x="782" y="398" width="11" height="11" rx="2" fill="#22d3ee"/>
-  <rect x="799" y="398" width="11" height="11" rx="2" fill="#fbbf24"/>
-  <rect x="816" y="398" width="11" height="11" rx="2" fill="#fb7185"/>
-  <text x="836" y="408" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">0 → 93/DAY</text>
+  <rect x="742" y="388" width="10" height="10" rx="2" fill="#141820" stroke="#283040"/>
+  <rect x="758" y="388" width="10" height="10" rx="2" fill="#334d5c"/>
+  <rect x="774" y="388" width="10" height="10" rx="2" fill="#4c758a"/>
+  <rect x="790" y="388" width="10" height="10" rx="2" fill="#73a0b8"/>
+  <rect x="806" y="388" width="10" height="10" rx="2" fill="#c4a476"/>
+  <text x="826" y="397" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">0 → {peak["count"]}/day</text>
 </svg>'''
 
 
 # =============================================================================
-# 3. 3D ISOMETRIC LANGUAGE PRISMS + ROTATING HOLOGRAPHIC CAPABILITY RADAR
+# 3. 3D ISOMETRIC LANGUAGE PRISMS + QUIET HEXAGONAL RADAR
 # =============================================================================
 def build_stack_prisms_svg(snap: dict) -> str:
     langs = snap["languages_public_bytes"]
     total_bytes = sum(langs.values()) or 1
 
-    # Group into 6 crisp monolith categories
     py_b = langs.get("Python", 0)
     nb_b = langs.get("Jupyter Notebook", 0)
     ts_b = langs.get("TypeScript", 0)
@@ -705,32 +501,29 @@ def build_stack_prisms_svg(snap: dict) -> str:
     web_b = langs.get("CSS", 0) + langs.get("HTML", 0)
     ops_b = total_bytes - (py_b + nb_b + ts_b + js_b + web_b)
 
+    # Single tonal steel-teal -> slate ramp (accent on leading Python bar)
     bars = [
-        ("Python", py_b, "#22d3ee", "#0891b2", "#0e7490"),
-        ("Jupyter", nb_b, "#fbbf24", "#d97706", "#b45309"),
-        ("TypeScript", ts_b, "#60a5fa", "#2563eb", "#1d4ed8"),
-        ("JavaScript", js_b, "#a78bfa", "#7c3aed", "#5b21b6"),
-        ("HTML/CSS", web_b, "#fb7185", "#e11d48", "#9f1239"),
-        ("SQL/Ops", ops_b, "#34d399", "#059669", "#047857"),
+        ("Python", py_b, "#7aa2b8", "#5b7d91", "#466070"),
+        ("Jupyter", nb_b, "#607c8f", "#4b6273", "#3a4d5c"),
+        ("TypeScript", ts_b, "#516575", "#40515e", "#32404a"),
+        ("JavaScript", js_b, "#455260", "#37424f", "#2c3540"),
+        ("HTML/CSS", web_b, "#39434f", "#2e3640", "#242a33"),
+        ("SQL/Ops", ops_b, "#2e3540", "#252b34", "#1d2229"),
     ]
 
-    # Left panel: 3D Isometric pillar chart centered around x=60..450, base y=286
     pillars_svg = []
     max_pct = max((b[1] / total_bytes) for b in bars) or 0.35
     for idx, (label, b_val, top_c, left_c, right_c) in enumerate(bars):
         pct = (b_val / total_bytes) * 100.0
-        h = max(14.0, (b_val / total_bytes) / max_pct * 165.0)
+        h = max(14.0, (b_val / total_bytes) / max_pct * 160.0)
         bx = 76.0 + idx * 62.0
-        by = 282.0
-        w = 21.0
-        d = 10.5
-        # Isometric diamond top centered at (bx, by - h)
-        # Front point (bx, by + d - h), Right (bx + w, by - h), Back (bx, by - d - h), Left (bx - w, by - h)
+        by = 278.0
+        w = 20.0
+        d = 9.5
         t_top = (bx, by - d - h)
         t_right = (bx + w, by - h)
         t_front = (bx, by + d - h)
         t_left = (bx - w, by - h)
-
         b_right = (bx + w, by)
         b_front = (bx, by + d)
         b_left = (bx - w, by)
@@ -740,24 +533,24 @@ def build_stack_prisms_svg(snap: dict) -> str:
         top_pts = f"{t_top[0]:.1f},{t_top[1]:.1f} {t_right[0]:.1f},{t_right[1]:.1f} {t_front[0]:.1f},{t_front[1]:.1f} {t_left[0]:.1f},{t_left[1]:.1f}"
 
         size_str = f"{b_val/1e6:.2f}M" if b_val >= 1_000_000 else f"{b_val/1e3:.0f}K"
+        val_col = ACCENT if idx == 0 else TEXT_SECONDARY
         pillars_svg.append(
-            f'<polygon points="{left_pts}" fill="{left_c}" stroke="#060911" stroke-width="0.6"/>'
-            f'<polygon points="{right_pts}" fill="{right_c}" stroke="#060911" stroke-width="0.6"/>'
-            f'<polygon points="{top_pts}" fill="{top_c}" stroke="#f8fafc" stroke-opacity="0.45" stroke-width="0.7"/>'
-            f'<text x="{bx:.1f}" y="{t_top[1] - 10:.1f}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{top_c}" text-anchor="middle">{pct:.1f}%</text>'
-            f'<text x="{bx:.1f}" y="{by + 27:.1f}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{TEXT_PRIMARY}" text-anchor="middle">{label}</text>'
-            f'<text x="{bx:.1f}" y="{by + 40:.1f}" font-family="{FONT_MONO}" font-size="8.5" fill="{TEXT_MUTED}" text-anchor="middle">{size_str}B</text>'
+            f'<polygon points="{left_pts}" fill="{left_c}" stroke="{BG_CARD}" stroke-width="0.6"/>'
+            f'<polygon points="{right_pts}" fill="{right_c}" stroke="{BG_CARD}" stroke-width="0.6"/>'
+            f'<polygon points="{top_pts}" fill="{top_c}" stroke="#9aa2ae" stroke-opacity="0.25" stroke-width="0.6"/>'
+            f'<text x="{bx:.1f}" y="{t_top[1] - 9:.1f}" font-family="{FONT_MONO}" font-size="10.5" fill="{val_col}" text-anchor="middle">{pct:.1f}%</text>'
+            f'<text x="{bx:.1f}" y="{by + 26:.1f}" font-family="{FONT_SANS}" font-size="10.5" fill="{TEXT_PRIMARY}" text-anchor="middle">{label}</text>'
+            f'<text x="{bx:.1f}" y="{by + 40:.1f}" font-family="{FONT_MONO}" font-size="9" fill="{TEXT_MUTED}" text-anchor="middle">{size_str}B</text>'
         )
 
-    # Right panel: Hexagonal 3D Radar Capability Matrix
     rcx, rcy = 716.0, 198.0
     radar_axes = [
-        ("AGENTIC AI", 0.96, "LangGraph · HITL", CYAN),
-        ("MULTIMODAL CV", 0.94, "VLM · SAR · MediaPipe", CRIMSON),
-        ("MLOPS & ONNX", 0.92, "Optuna · INT8 · SHA256", EMERALD),
-        ("FASTAPI & SQL", 0.90, "<200ms · Guardrails", AMBER),
-        ("RAG & VECTORS", 0.89, "Qdrant · Grounding", BLUE),
-        ("3D WEB / NEXT", 0.87, "Next 15 · Scroll 3D", "#a78bfa"),
+        ("Agentic AI", 0.95, "LangGraph · HITL"),
+        ("Multimodal CV", 0.93, "VLM · SAR · MediaPipe"),
+        ("MLOps & ONNX", 0.91, "Optuna · INT8 · SHA-256"),
+        ("FastAPI & SQL", 0.90, "<200ms · Guardrails"),
+        ("RAG & Vectors", 0.88, "Qdrant · Grounding"),
+        ("Web & 3D UI", 0.86, "Next 15 · Scroll 3D"),
     ]
 
     ring_polys = []
@@ -765,277 +558,176 @@ def build_stack_prisms_svg(snap: dict) -> str:
         pts = []
         for k in range(6):
             ang = math.radians(-90 + k * 60)
-            rx = rcx + 98.0 * scale * math.cos(ang)
-            ry = rcy + 80.0 * scale * math.sin(ang)  # slight perspective squash
+            rx = rcx + 96.0 * scale * math.cos(ang)
+            ry = rcy + 78.0 * scale * math.sin(ang)
             pts.append(f"{rx:.1f},{ry:.1f}")
         ring_polys.append(
-            f'<polygon points="{" ".join(pts)}" fill="none" stroke="#1e3252" stroke-width="{1.1 if scale == 1.0 else 0.75}" stroke-dasharray="{"" if scale == 1.0 else "3 3"}"/>'
+            f'<polygon points="{" ".join(pts)}" fill="none" stroke="{BORDER_HAIRLINE}" stroke-width="1"/>'
         )
 
-    axis_lines = []
-    data_pts = []
-    vertex_dots = []
-    label_nodes = []
-    for k, (title, score, sub, col) in enumerate(radar_axes):
+    axis_lines, data_pts, vertex_dots, label_nodes = [], [], [], []
+    for k, (title, score, sub) in enumerate(radar_axes):
         ang = math.radians(-90 + k * 60)
-        ex = rcx + 98.0 * math.cos(ang)
-        ey = rcy + 80.0 * math.sin(ang)
+        ex, ey = rcx + 96.0 * math.cos(ang), rcy + 78.0 * math.sin(ang)
         axis_lines.append(
-            f'<line x1="{rcx}" y1="{rcy}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="#1c2f4d" stroke-width="0.9"/>'
+            f'<line x1="{rcx}" y1="{rcy}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{BORDER_HAIRLINE}" stroke-width="0.9"/>'
         )
-        vx = rcx + 98.0 * score * math.cos(ang)
-        vy = rcy + 80.0 * score * math.sin(ang)
+        vx, vy = rcx + 96.0 * score * math.cos(ang), rcy + 78.0 * score * math.sin(ang)
         data_pts.append(f"{vx:.1f},{vy:.1f}")
         vertex_dots.append(
-            f'<circle cx="{vx:.1f}" cy="{vy:.1f}" r="4.2" fill="{col}" stroke="#07090f" stroke-width="1.2"/>'
+            f'<circle cx="{vx:.1f}" cy="{vy:.1f}" r="3.4" fill="{ACCENT}" stroke="{BG_CARD}" stroke-width="1"/>'
         )
-        # Labels placed cleanly around perimeter
         if k == 0:
             lx, ly, anchor = rcx, rcy - 98, "middle"
         elif k == 1:
-            lx, ly, anchor = rcx + 112, rcy - 44, "start"
+            lx, ly, anchor = rcx + 110, rcy - 44, "start"
         elif k == 2:
-            lx, ly, anchor = rcx + 112, rcy + 46, "start"
+            lx, ly, anchor = rcx + 110, rcy + 44, "start"
         elif k == 3:
-            lx, ly, anchor = rcx, rcy + 101, "middle"
+            lx, ly, anchor = rcx, rcy + 100, "middle"
         elif k == 4:
-            lx, ly, anchor = rcx - 112, rcy + 46, "end"
+            lx, ly, anchor = rcx - 110, rcy + 44, "end"
         else:
-            lx, ly, anchor = rcx - 112, rcy - 44, "end"
+            lx, ly, anchor = rcx - 110, rcy - 44, "end"
 
         label_nodes.append(
-            f'<text x="{lx:.1f}" y="{ly:.1f}" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{col}" text-anchor="{anchor}">{esc(title)}</text>'
-            f'<text x="{lx:.1f}" y="{ly + 13:.1f}" font-family="{FONT_MONO}" font-size="8.5" fill="{TEXT_MUTED}" text-anchor="{anchor}">{esc(sub)}</text>'
+            f'<text x="{lx:.1f}" y="{ly:.1f}" font-family="{FONT_SANS}" font-size="11.5" font-weight="500" fill="{TEXT_PRIMARY}" text-anchor="{anchor}">{esc(title)}</text>'
+            f'<text x="{lx:.1f}" y="{ly + 14:.1f}" font-family="{FONT_MONO}" font-size="9" fill="{TEXT_MUTED}" text-anchor="{anchor}">{esc(sub)}</text>'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 375" width="960" height="375" role="img" aria-label="3D Isometric Language Byte Distribution and Engineering Capability Matrix">
-  <defs>
-    <linearGradient id="radarFill" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.34"/>
-      <stop offset="55%" stop-color="#10b981" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.30"/>
-    </linearGradient>
-    <linearGradient id="sweepBeam" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 364" width="960" height="364" role="img" aria-label="Language distribution and capability profile across repositories">
+  <!-- Left Card -->
+  <rect x="0" y="0" width="470" height="364" rx="14" fill="{BG_CARD}" stroke="{BORDER_HAIRLINE}" stroke-width="1"/>
+  <text x="26" y="38" font-family="{FONT_SANS}" font-size="17" font-weight="600" fill="{TEXT_PRIMARY}">{total_bytes/1e6:.2f} MB public source</text>
+  <text x="26" y="57" font-family="{FONT_MONO}" font-size="10" fill="{TEXT_MUTED}">15 original public repos · plus 1.56 MB Py, 452 KB TSX in SatQuery-AI</text>
 
-  <rect width="960" height="375" rx="18" fill="#05070d"/>
-
-  <!-- LEFT PANEL: 3D LANGUAGE PRISMS -->
-  <rect x="12" y="12" width="460" height="351" rx="15" fill="{BG_CARD}" stroke="{BORDER_SUBTLE}" stroke-width="1.2"/>
-  <text x="32" y="40" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{CYAN}" letter-spacing="1.2">02A // CODEBASE LANGUAGE FOOTPRINT (3D PRISMS)</text>
-  <text x="32" y="63" font-family="{FONT_SANS}" font-size="18" font-weight="800" fill="{TEXT_PRIMARY}">{total_bytes/1e6:.2f} MB Verified Public Source</text>
-  <text x="32" y="81" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">15 original public repos · + SatQuery-AI private: 1.56 MB Py + 452 KB TSX</text>
-
-  <!-- Floor stage shadow -->
-  <polygon points="42,286 436,286 416,304 26,304" fill="#070c18" stroke="#162238" stroke-width="0.8"/>
+  <polygon points="36,282 436,282 418,298 18,298" fill="#0d1016" stroke="{BORDER_HAIRLINE}" stroke-width="0.8"/>
   {"".join(pillars_svg)}
 
-  <!-- RIGHT PANEL: CAPABILITY RADAR -->
-  <rect x="488" y="12" width="460" height="351" rx="15" fill="{BG_CARD}" stroke="{BORDER_SUBTLE}" stroke-width="1.2"/>
-  <text x="508" y="40" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{EMERALD}" letter-spacing="1.2">02B // HOLOGRAPHIC ENGINEERING RADAR</text>
-  <text x="508" y="63" font-family="{FONT_SANS}" font-size="18" font-weight="800" fill="{TEXT_PRIMARY}">Verified System Capabilities</text>
-  <text x="508" y="81" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">Evidence-grounded across 7 shipped production &amp; ML architectures</text>
+  <!-- Right Card -->
+  <rect x="490" y="0" width="470" height="364" rx="14" fill="{BG_CARD}" stroke="{BORDER_HAIRLINE}" stroke-width="1"/>
+  <text x="516" y="38" font-family="{FONT_SANS}" font-size="17" font-weight="600" fill="{TEXT_PRIMARY}">Engineering focus areas</text>
+  <text x="516" y="57" font-family="{FONT_MONO}" font-size="10" fill="{TEXT_MUTED}">Covered across 7 shipped repositories</text>
 
   {"".join(ring_polys)}
   {"".join(axis_lines)}
-
-  <!-- Sweeping radar wedge -->
-  <g transform="translate({rcx},{rcy})">
-    <path d="M0,0 L0,-78 A96,78 0 0,1 68,-54 Z" fill="url(#sweepBeam)" opacity="0.28">
-      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="9s" repeatCount="indefinite"/>
-    </path>
-  </g>
-
-  <!-- Radar polygon + nodes -->
-  <polygon points="{" ".join(data_pts)}" fill="url(#radarFill)" stroke="{CYAN}" stroke-width="1.8">
-    <animate attributeName="stroke-opacity" values="0.95;0.55;0.95" dur="3.5s" repeatCount="indefinite"/>
-  </polygon>
+  <polygon points="{" ".join(data_pts)}" fill="{ACCENT}" fill-opacity="0.16" stroke="{ACCENT}" stroke-width="1.5"/>
   {"".join(vertex_dots)}
   {"".join(label_nodes)}
 </svg>'''
 
 
 # =============================================================================
-# 4. 3D ISOMETRIC THREE-TIER CONSTELLATION TOPOLOGY OF ALL 7 PROJECTS
+# 4. 3D ISOMETRIC THREE-TIER TOPOLOGY OF ALL 7 FEATURED SYSTEMS
 # =============================================================================
 def build_projects_topology_svg(snap: dict) -> str:
-    # Three tilted isometric glass strata with animated optical-fiber links
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="3D Isometric Architecture Constellation connecting all 7 featured repositories">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="Three-tier architecture overview of all seven repositories">
   <defs>
-    <linearGradient id="plane3" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#3b0764" stop-opacity="0.48"/>
-    </linearGradient>
-    <linearGradient id="plane2" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#082f49" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#064e3b" stop-opacity="0.52"/>
-    </linearGradient>
-    <linearGradient id="plane1" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.88"/>
-      <stop offset="100%" stop-color="#2a0a18" stop-opacity="0.68"/>
-    </linearGradient>
-    <path id="busLeft" d="M235,342 C235,280 205,275 205,222 C205,175 270,155 270,114"/>
-    <path id="busMid" d="M480,342 C480,285 480,265 480,222 C480,170 480,155 480,114"/>
-    <path id="busRight" d="M725,342 C725,280 755,275 755,222 C755,175 690,155 690,114"/>
+    <path id="busL" d="M250,340 C250,280 210,275 210,220 C210,175 270,155 270,115"/>
+    <path id="busM" d="M480,340 C480,280 480,260 480,220 C480,175 480,155 480,115"/>
+    <path id="busR" d="M710,340 C710,280 750,275 750,220 C750,175 690,155 690,115"/>
   </defs>
 
-  <rect width="960" height="460" rx="18" fill="#05070d"/>
-  <rect x="12" y="12" width="936" height="436" rx="16" fill="{BG_CARD}" stroke="{BORDER_SUBTLE}" stroke-width="1.2"/>
+  <rect width="960" height="440" rx="14" fill="{BG_CARD}" stroke="{BORDER_HAIRLINE}" stroke-width="1"/>
 
-  <!-- Header -->
-  <text x="34" y="42" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{CYAN}" letter-spacing="1.3">03 // 3D SYSTEMS ARCHITECTURE TOPOLOGY (7 FEATURED REPOSITORIES)</text>
-  <text x="34" y="66" font-family="{FONT_SANS}" font-size="21" font-weight="800" fill="{TEXT_PRIMARY}">Three-Tier Engineering Stack &amp; Optical Telemetry Bus</text>
+  <text x="32" y="40" font-family="{FONT_SANS}" font-size="17.5" font-weight="600" fill="{TEXT_PRIMARY}">System layers across seven repositories</text>
+  <text x="32" y="59" font-family="{FONT_MONO}" font-size="10" fill="{TEXT_MUTED}">Interfaces on top, agentic orchestration in the middle, ML and GeoAI cores at the base</text>
 
-  <!-- Animated Vertical Signal Buses -->
-  <use href="#busLeft" fill="none" stroke="{CYAN}" stroke-opacity="0.28" stroke-width="1.6" stroke-dasharray="4 4"/>
-  <use href="#busMid" fill="none" stroke="{EMERALD}" stroke-opacity="0.28" stroke-width="1.6" stroke-dasharray="4 4"/>
-  <use href="#busRight" fill="none" stroke="{CRIMSON}" stroke-opacity="0.28" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <!-- Subtle dashed connecting fibers -->
+  <use href="#busL" fill="none" stroke="{BORDER_STRONG}" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <use href="#busM" fill="none" stroke="{BORDER_STRONG}" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <use href="#busR" fill="none" stroke="{BORDER_STRONG}" stroke-width="1.2" stroke-dasharray="3 4"/>
 
-  <circle r="4" fill="{CYAN}">
-    <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#busLeft"/></animateMotion>
-  </circle>
-  <circle r="4" fill="{EMERALD}">
-    <animateMotion dur="2.9s" repeatCount="indefinite"><mpath href="#busMid"/></animateMotion>
-  </circle>
-  <circle r="4" fill="{CRIMSON}">
-    <animateMotion dur="3.8s" repeatCount="indefinite"><mpath href="#busRight"/></animateMotion>
-  </circle>
+  <!-- Tier 3 Plane -->
+  <polygon points="86,80 874,80 916,166 44,166" fill="{BG_PANEL}" stroke="{BORDER_STRONG}" stroke-width="1"/>
+  <text x="102" y="97" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">Layer 3 · Interfaces and vision</text>
 
-  <!-- LAYER 03 (TOP PLANE): INTERFACES, 3D WEB & VISION -->
-  <polygon points="86,84 874,84 918,176 42,176" fill="url(#plane3)" stroke="#7c3aed" stroke-opacity="0.7" stroke-width="1.2"/>
-  <text x="102" y="101" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="#c4b5fd" letter-spacing="1">TIER 03 // 3D INTERACTIVE &amp; EDGE INTERFACES</text>
+  <rect x="136" y="106" width="308" height="52" rx="7" fill="{BG_CARD}" stroke="{BORDER_STRONG}" stroke-width="1"/>
+  <circle cx="152" cy="124" r="3.2" fill="{SAGE_LIVE}"/>
+  <text x="163" y="127.5" font-family="{FONT_SANS}" font-size="13" font-weight="600" fill="{TEXT_PRIMARY}">me.atharva</text>
+  <text x="430" y="127" font-family="{FONT_MONO}" font-size="9" fill="{SAGE_LIVE}" text-anchor="end">live</text>
+  <text x="150" y="145" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_SECONDARY}">1,413 frames · 2000vh scroll · Next.js 15</text>
 
-  <!-- Node: me.atharva -->
-  <rect x="136" y="110" width="308" height="58" rx="8" fill="#0b1022" stroke="#a78bfa" stroke-width="1.3"/>
-  <circle cx="153" cy="128" r="4" fill="{EMERALD}"/>
-  <text x="165" y="131.5" font-family="{FONT_MONO}" font-size="12.5" font-weight="800" fill="{TEXT_PRIMARY}">me.atharva</text>
-  <text x="432" y="131.5" font-family="{FONT_MONO}" font-size="9" fill="{EMERALD}" text-anchor="end">LIVE 200</text>
-  <text x="150" y="150" font-family="{FONT_MONO}" font-size="9.2" fill="{TEXT_SECONDARY}">1,413 Frames · 2000vh Scroll 3D · Next 15</text>
+  <rect x="516" y="106" width="308" height="52" rx="7" fill="{BG_CARD}" stroke="{BORDER_STRONG}" stroke-width="1"/>
+  <circle cx="532" cy="124" r="3.2" fill="{ACCENT}"/>
+  <text x="543" y="127.5" font-family="{FONT_SANS}" font-size="13" font-weight="600" fill="{TEXT_PRIMARY}">GestureStrike</text>
+  <text x="810" y="127" font-family="{FONT_MONO}" font-size="9" fill="{TEXT_MUTED}" text-anchor="end">python cv</text>
+  <text x="530" y="145" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_SECONDARY}">21-landmark hand CV · 4-state enemy FSM</text>
 
-  <!-- Node: GestureStrike -->
-  <rect x="516" y="110" width="308" height="58" rx="8" fill="#0b1022" stroke="#38bdf8" stroke-width="1.3"/>
-  <circle cx="533" cy="128" r="4" fill="{CYAN}"/>
-  <text x="545" y="131.5" font-family="{FONT_MONO}" font-size="12.5" font-weight="800" fill="{TEXT_PRIMARY}">GestureStrike</text>
-  <text x="812" y="131.5" font-family="{FONT_MONO}" font-size="9" fill="{CYAN}" text-anchor="end">PURE CV</text>
-  <text x="530" y="150" font-family="{FONT_MONO}" font-size="9.2" fill="{TEXT_SECONDARY}">21-Landmark Hand CV · 4-State FSM · 300-Pool</text>
+  <!-- Tier 2 Plane -->
+  <polygon points="74,194 886,194 926,286 34,286" fill="{BG_PANEL}" stroke="{BORDER_STRONG}" stroke-width="1"/>
+  <text x="90" y="211" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">Layer 2 · Agentic orchestration and serving</text>
 
-  <!-- LAYER 02 (MIDDLE PLANE): AGENTIC & RAG ORCHESTRATION -->
-  <polygon points="74,200 886,200 928,296 32,296" fill="url(#plane2)" stroke="{CYAN}" stroke-opacity="0.65" stroke-width="1.2"/>
-  <text x="90" y="218" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="#67e8f9" letter-spacing="1">TIER 02 // AGENTIC ORCHESTRATION, RAG &amp; API INTELLIGENCE</text>
+  <rect x="54" y="220" width="270" height="54" rx="7" fill="{BG_CARD}" stroke="{BORDER_STRONG}" stroke-width="1"/>
+  <text x="68" y="240" font-family="{FONT_SANS}" font-size="13" font-weight="600" fill="{TEXT_PRIMARY}">Coldpulse-Ops</text>
+  <text x="310" y="240" font-family="{FONT_MONO}" font-size="9" fill="{TEXT_MUTED}" text-anchor="end">7 tests</text>
+  <text x="68" y="259" font-family="{FONT_MONO}" font-size="9.3" fill="{TEXT_SECONDARY}">32,065 rows · LangGraph HITL · SQL guard</text>
 
-  <!-- Node: Coldpulse-Ops -->
-  <rect x="54" y="228" width="270" height="58" rx="8" fill="#091521" stroke="{EMERALD}" stroke-width="1.3"/>
-  <text x="68" y="248" font-family="{FONT_MONO}" font-size="12" font-weight="800" fill="{TEXT_PRIMARY}">Coldpulse-Ops</text>
-  <text x="312" y="248" font-family="{FONT_MONO}" font-size="9" fill="{EMERALD}" text-anchor="end">7 TESTS</text>
-  <text x="68" y="266" font-family="{FONT_MONO}" font-size="9.1" fill="{TEXT_SECONDARY}">32,065 Rows · LangGraph HITL · SQL Guard</text>
+  <rect x="345" y="220" width="270" height="54" rx="7" fill="{BG_CARD}" stroke="{BORDER_STRONG}" stroke-width="1"/>
+  <text x="359" y="240" font-family="{FONT_SANS}" font-size="13" font-weight="600" fill="{TEXT_PRIMARY}">Voice-Enabled_RAG</text>
+  <text x="601" y="240" font-family="{FONT_MONO}" font-size="9" fill="{TEXT_MUTED}" text-anchor="end">17 commits</text>
+  <text x="359" y="259" font-family="{FONT_MONO}" font-size="9.3" fill="{TEXT_SECONDARY}">5-stage LangGraph · Qdrant · Grounding</text>
 
-  <!-- Node: Voice-Enabled_RAG -->
-  <rect x="345" y="228" width="270" height="58" rx="8" fill="#091521" stroke="{CYAN}" stroke-width="1.3"/>
-  <text x="359" y="248" font-family="{FONT_MONO}" font-size="12" font-weight="800" fill="{TEXT_PRIMARY}">Voice-Enabled_RAG</text>
-  <text x="603" y="248" font-family="{FONT_MONO}" font-size="9" fill="{CYAN}" text-anchor="end">17 COMMITS</text>
-  <text x="359" y="266" font-family="{FONT_MONO}" font-size="9.1" fill="{TEXT_SECONDARY}">5-Stage LangGraph · Qdrant · Grounding</text>
+  <rect x="636" y="220" width="270" height="54" rx="7" fill="{BG_CARD}" stroke="{BORDER_STRONG}" stroke-width="1"/>
+  <text x="650" y="240" font-family="{FONT_SANS}" font-size="13" font-weight="600" fill="{TEXT_PRIMARY}">costomer-churn-predictor-</text>
+  <text x="892" y="240" font-family="{FONT_MONO}" font-size="9" fill="{TEXT_MUTED}" text-anchor="end">render</text>
+  <text x="650" y="259" font-family="{FONT_MONO}" font-size="9.3" fill="{TEXT_SECONDARY}">80.2% RF accuracy · FastAPI · SVG gauge</text>
 
-  <!-- Node: costomer-churn-predictor- -->
-  <rect x="636" y="228" width="270" height="58" rx="8" fill="#091521" stroke="{AMBER}" stroke-width="1.3"/>
-  <text x="650" y="248" font-family="{FONT_MONO}" font-size="12" font-weight="800" fill="{TEXT_PRIMARY}">ChurnLens AI</text>
-  <text x="894" y="248" font-family="{FONT_MONO}" font-size="9" fill="{AMBER}" text-anchor="end">RENDER</text>
-  <text x="650" y="266" font-family="{FONT_MONO}" font-size="9.1" fill="{TEXT_SECONDARY}">80.2% RF Acc · FastAPI · SVG Risk Gauge</text>
+  <!-- Tier 1 Plane -->
+  <polygon points="62,314 898,314 938,412 22,412" fill="{BG_PANEL}" stroke="{ACCENT_DEEP}" stroke-width="1.1"/>
+  <text x="78" y="332" font-family="{FONT_MONO}" font-size="9.5" fill="{ACCENT}">Layer 1 · Core ML and GeoAI engines</text>
 
-  <!-- LAYER 01 (BASE PLANE): DETERMINISTIC ML & GEOAI ENGINES -->
-  <polygon points="62,324 898,324 938,424 22,424" fill="url(#plane1)" stroke="{CRIMSON}" stroke-opacity="0.72" stroke-width="1.2"/>
-  <text x="78" y="343" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="#fda4af" letter-spacing="1">TIER 01 // DETERMINISTIC ML EXPERIMENTATION &amp; MULTIMODAL GEOAI CORES</text>
+  <rect x="78" y="344" width="388" height="56" rx="7" fill="{BG_CARD}" stroke="{ACCENT_SOFT}" stroke-width="1"/>
+  <circle cx="96" cy="364" r="3.4" fill="{SAGE_LIVE}"/>
+  <text x="108" y="368" font-family="{FONT_SANS}" font-size="13.5" font-weight="600" fill="{TEXT_PRIMARY}">SatQuery-AI (ISRO SAC PS26167)</text>
+  <text x="452" y="368" font-family="{FONT_MONO}" font-size="9" fill="{SAGE_LIVE}" text-anchor="end">live · 210 commits</text>
+  <text x="94" y="387" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_SECONDARY}">69.04% CDVQA · 91.02% routing · 3.4ms ONNX · 81 tests</text>
 
-  <!-- Node: SatQuery-AI -->
-  <rect x="78" y="354" width="388" height="60" rx="9" fill="#130b16" stroke="{CRIMSON}" stroke-width="1.5"/>
-  <circle cx="96" cy="374" r="4.5" fill="{EMERALD}"/>
-  <text x="108" y="378" font-family="{FONT_MONO}" font-size="13" font-weight="800" fill="{TEXT_PRIMARY}">SatQuery-AI (ISRO SAC PS26167)</text>
-  <text x="452" y="378" font-family="{FONT_MONO}" font-size="9" fill="{CRIMSON}" text-anchor="end">210 COMMITS · LIVE</text>
-  <text x="94" y="399" font-family="{FONT_MONO}" font-size="9.3" fill="{TEXT_SECONDARY}">69.04% CDVQA · 91.02% Routing · 3.4ms ONNX · 81 Tests</text>
-
-  <!-- Node: neoforge -->
-  <rect x="494" y="354" width="388" height="60" rx="9" fill="#0b1522" stroke="{CYAN}" stroke-width="1.5"/>
-  <circle cx="512" cy="374" r="4.5" fill="{EMERALD}"/>
-  <text x="524" y="378" font-family="{FONT_MONO}" font-size="13" font-weight="800" fill="{TEXT_PRIMARY}">neoforge (NeuroForge ML)</text>
-  <text x="868" y="378" font-family="{FONT_MONO}" font-size="9" fill="{CYAN}" text-anchor="end">389 TESTS · LIVE</text>
-  <text x="510" y="399" font-family="{FONT_MONO}" font-size="9.3" fill="{TEXT_SECONDARY}">0.8980 F1 · 6.87ms p95 · SHA-256 Registry · Workers</text>
-
-  <!-- Footer tag -->
-  <text x="480" y="441" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}" text-anchor="middle">CLICK ANY REPOSITORY DOSSIER BELOW TO EXPAND ARCHITECTURE, BENCHMARKS &amp; AUDIT PROOF</text>
+  <rect x="494" y="344" width="388" height="56" rx="7" fill="{BG_CARD}" stroke="{ACCENT_SOFT}" stroke-width="1"/>
+  <circle cx="512" cy="364" r="3.4" fill="{SAGE_LIVE}"/>
+  <text x="524" y="368" font-family="{FONT_SANS}" font-size="13.5" font-weight="600" fill="{TEXT_PRIMARY}">neoforge (NeuroForge)</text>
+  <text x="868" y="368" font-family="{FONT_MONO}" font-size="9" fill="{SAGE_LIVE}" text-anchor="end">live · 389 tests</text>
+  <text x="510" y="387" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_SECONDARY}">0.8980 F1 · 6.87ms p95 · SHA-256 registry · Workers</text>
 </svg>'''
 
 
 # =============================================================================
-# 5. 3D PERSPECTIVE HORIZON FOOTER
+# 5. QUIET 3D PERSPECTIVE WIREFRAME FOOTER
 # =============================================================================
 def build_footer_svg() -> str:
-    # Vanishing point (480, 32) -> bottom horizon y=145
-    vx, vy = 480.0, 26.0
-    bottom_y = 144.0
-    rad_lines = []
-    for k in range(-12, 13):
-        bx = 480.0 + k * 54.0
-        rad_lines.append(
-            f'<line x1="{vx}" y1="{vy}" x2="{bx:.1f}" y2="{bottom_y}" stroke="#164e63" stroke-opacity="0.55" stroke-width="0.9"/>'
-        )
+    vx, vy = 480.0, 14.0
+    bottom_y = 118.0
+    rad_lines = [
+        f'<line x1="{vx}" y1="{vy}" x2="{480.0 + k * 56.0:.1f}" y2="{bottom_y}" stroke="{BORDER_HAIRLINE}" stroke-width="0.8"/>'
+        for k in range(-11, 12)
+    ]
+    h_lines = [
+        f'<line x1="0" y1="{vy + (bottom_y - vy) * ((step / 6.0) ** 2.1):.1f}" x2="960" y2="{vy + (bottom_y - vy) * ((step / 6.0) ** 2.1):.1f}" stroke="{BORDER_HAIRLINE}" stroke-width="0.8"/>'
+        for step in range(1, 7)
+    ]
 
-    # Perspective horizontal bars with SMIL approaching depth animation
-    h_bars = []
-    for slot in range(6):
-        t0 = slot / 6.0
-        vals = []
-        op_vals = []
-        for fi in range(25):
-            phase = (t0 + fi / 24.0) % 1.0
-            # quadratic depth perspective: y moves slowly near horizon, faster near foreground
-            y = vy + (bottom_y - vy) * (phase ** 2.15)
-            op = 0.08 + 0.65 * phase
-            vals.append(f"{y:.1f}")
-            op_vals.append(f"{op:.2f}")
-        y_str = ";".join(vals)
-        op_str = ";".join(op_vals)
-        h_bars.append(
-            f'<line x1="12" y1="{vals[0]}" x2="948" y2="{vals[0]}" stroke="{CYAN}" stroke-width="0.9" stroke-opacity="0.4">'
-            f'<animate attributeName="y1" values="{y_str}" dur="5s" repeatCount="indefinite"/>'
-            f'<animate attributeName="y2" values="{y_str}" dur="5s" repeatCount="indefinite"/>'
-            f'<animate attributeName="stroke-opacity" values="{op_str}" dur="5s" repeatCount="indefinite"/>'
-            f"</line>"
-        )
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 156" width="960" height="156" role="img" aria-label="3D Perspective Horizon Signal Footer">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 118" width="960" height="118" role="img" aria-label="Perspective wireframe footer with contact links">
   <defs>
-    <linearGradient id="horizonGlow" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#05070d"/>
-      <stop offset="35%" stop-color="#0b1528"/>
-      <stop offset="100%" stop-color="#060810"/>
-    </linearGradient>
-    <radialGradient id="sunCore" cx="50%" cy="22%" r="45%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.32"/>
-      <stop offset="50%" stop-color="#f43f5e" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#060810" stop-opacity="0"/>
-    </radialGradient>
     <clipPath id="footClip">
-      <rect x="12" y="10" width="936" height="136" rx="14"/>
+      <rect x="0" y="0" width="960" height="118" rx="14"/>
     </clipPath>
+    <linearGradient id="fadeTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{BG_CARD}" stop-opacity="1"/>
+      <stop offset="60%" stop-color="{BG_CARD}" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="{BG_CARD}" stop-opacity="0.15"/>
+    </linearGradient>
   </defs>
 
-  <rect width="960" height="156" rx="16" fill="#05070d"/>
+  <rect width="960" height="118" rx="14" fill="{BG_CARD}"/>
   <g clip-path="url(#footClip)">
-    <rect x="12" y="10" width="936" height="136" fill="url(#horizonGlow)"/>
-    <rect x="12" y="10" width="936" height="136" fill="url(#sunCore)"/>
     {"".join(rad_lines)}
-    {"".join(h_bars)}
-    <rect x="12" y="10" width="936" height="58" fill="#060911" fill-opacity="0.82"/>
-    <line x1="12" y1="68" x2="948" y2="68" stroke="{CYAN}" stroke-opacity="0.55" stroke-width="1.1"/>
+    {"".join(h_lines)}
+    <rect width="960" height="118" fill="url(#fadeTop)"/>
   </g>
-  <rect x="12" y="10" width="936" height="136" rx="14" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+  <rect width="960" height="118" rx="14" fill="none" stroke="{BORDER_HAIRLINE}" stroke-width="1"/>
 
-  <text x="480" y="39" font-family="{FONT_SANS}" font-size="16" font-weight="800" fill="{TEXT_PRIMARY}" text-anchor="middle" letter-spacing="1.2">LET&apos;S ENGINEER SYSTEMS THAT MEASURE UP</text>
-  <text x="480" y="59" font-family="{FONT_MONO}" font-size="10.5" fill="{CYAN}" text-anchor="middle">PORTFOLIO: me-atharva.vercel.app  ·  EMAIL: atharva.upendra.wani@gmail.com  ·  PUNE, IN</text>
-  <rect x="208" y="113" width="544" height="22" rx="6" fill="#060911" fill-opacity="0.88" stroke="#164e63" stroke-width="0.9"/>
-  <text x="480" y="127.5" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_SECONDARY}" text-anchor="middle">SIGNAL LOCKED // ALL BENCHMARKS &amp; COMMIT METRICS TRACED TO VERIFIED ARTIFACTS</text>
+  <text x="480" y="52" font-family="{FONT_SANS}" font-size="14" font-weight="500" fill="{TEXT_PRIMARY}" text-anchor="middle">Atharva Upendra Wani · Pune, India</text>
+  <text x="480" y="74" font-family="{FONT_MONO}" font-size="11" fill="{ACCENT}" text-anchor="middle">me-atharva.vercel.app  ·  atharva.upendra.wani@gmail.com</text>
 </svg>'''
 
 

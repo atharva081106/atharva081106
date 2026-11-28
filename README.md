@@ -1,186 +1,161 @@
 <div align="center">
 
-<img src="./assets/hero-3d-neural-core.svg" width="100%" alt="Atharva Upendra Wani — 4D Tesseract & Verified Engineering Telemetry" />
+<img src="./assets/hero-3d-neural-core.svg" width="100%" alt="Atharva Upendra Wani overview and rotating 4D wireframe" />
 
 <br/><br/>
 
-<a href="https://me-atharva.vercel.app"><img src="https://img.shields.io/badge/3D_PORTFOLIO-me--atharva.vercel.app-07090f?style=for-the-badge&logo=vercel&logoColor=22d3ee&labelColor=0b1120&color=10b981" alt="Live Portfolio" /></a>
-<a href="https://sat-query-ai-frontiers.vercel.app/"><img src="https://img.shields.io/badge/LIVE_DEMO-SatQuery_AI-07090f?style=for-the-badge&logo=satellite&logoColor=f43f5e&labelColor=0b1120&color=f43f5e" alt="Live SatQuery AI" /></a>
-<a href="https://neuroforge.atharvawani.workers.dev"><img src="https://img.shields.io/badge/LIVE_APP-NeuroForge_Workers-07090f?style=for-the-badge&logo=cloudflareworkers&logoColor=22d3ee&labelColor=0b1120&color=22d3ee" alt="Live NeuroForge" /></a>
-<a href="https://www.linkedin.com/in/atharva-wani-400594316"><img src="https://img.shields.io/badge/LINKEDIN-Atharva_Wani-07090f?style=for-the-badge&logo=linkedin&logoColor=60a5fa&labelColor=0b1120&color=2563eb" alt="LinkedIn" /></a>
-<a href="mailto:atharva.upendra.wani@gmail.com"><img src="https://img.shields.io/badge/EMAIL-atharva.upendra.wani%40gmail.com-07090f?style=for-the-badge&logo=gmail&logoColor=fbbf24&labelColor=0b1120&color=d97706" alt="Email" /></a>
-
-<br/>
+<p>
+  <a href="https://me-atharva.vercel.app">Portfolio</a> &nbsp;·&nbsp;
+  <a href="https://sat-query-ai-frontiers.vercel.app/">SatQuery AI</a> &nbsp;·&nbsp;
+  <a href="https://neuroforge.atharvawani.workers.dev">NeuroForge</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/atharva-wani-400594316">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="mailto:atharva.upendra.wani@gmail.com">atharva.upendra.wani@gmail.com</a>
+</p>
 
 <sub>
-  <a href="#sec-skyline">01 · 3D Skyline</a> &nbsp;·&nbsp;
-  <a href="#sec-stack">02 · Stack &amp; Radar</a> &nbsp;·&nbsp;
-  <a href="#sec-topology">03 · 3D Architecture</a> &nbsp;·&nbsp;
-  <a href="#sec-systems">04 · 7 Shipped Systems</a> &nbsp;·&nbsp;
-  <a href="#sec-benchmarks">05 · Benchmarks</a> &nbsp;·&nbsp;
-  <a href="#sec-experience">06 · Experience &amp; PRs</a>
+  <a href="#sec-skyline">Contributions</a> &nbsp;·&nbsp;
+  <a href="#sec-stack">Languages</a> &nbsp;·&nbsp;
+  <a href="#sec-topology">Architecture</a> &nbsp;·&nbsp;
+  <a href="#sec-systems">Projects</a> &nbsp;·&nbsp;
+  <a href="#sec-benchmarks">Benchmarks</a> &nbsp;·&nbsp;
+  <a href="#sec-experience">Experience</a>
 </sub>
 
 </div>
 
 <br/>
 
-> **Engineering Standard:** *Agentic intelligence proposes and reasons; deterministic engineering systems execute, measure, validate, enforce constraints, and select.* Every metric, test count, latency profile, and commit figure below maps directly to real GitHub telemetry, audited repository reports, and shipped deployments.
-
----
+I build ML systems, agentic pipelines, and FastAPI backends, focusing on deterministic evaluation, quantized inference, and readable interfaces. I am pursuing a B.Tech in AI and Machine Learning at P.E.S. Modern College of Engineering alongside a BS in Data Science at IIT Madras, and recently worked as an AI Engineer Intern at Boatigo.
 
 <a name="sec-skyline"></a>
-## 01 · 3D Contribution Skyline (Real Telemetry)
+## Contributions over the last 12 months
 
 <div align="center">
-  <img src="./assets/contrib-3d-skyline.svg" width="100%" alt="3D Isometric GitHub Contribution Skyline across 371 days" />
+  <img src="./assets/contrib-3d-skyline.svg" width="100%" alt="Isometric 3D view of 690 GitHub contributions across 371 days" />
 </div>
 
 <details>
-<summary><b>▸ Inspect Verified 12-Month Contribution Ledger &amp; Automated Sync Pipeline</b></summary>
+<summary>Monthly breakdown and sync workflow</summary>
 <br/>
 
-<ul>
-  <li><b>Source:</b> Parsed directly from <code>github.com/users/atharva081106/contributions</code> (<code>2025-11-23</code> → <code>2026-11-28</code>, <code>371</code> days) and kept fresh every 12 hours via <a href="./.github/workflows/telemetry.yml"><code>.github/workflows/telemetry.yml</code></a> + <a href="./scripts/generate_assets.py"><code>scripts/generate_assets.py</code></a>.</li>
-  <li><b>Verified Totals:</b> <b><code>689</code></b> contributions across <b><code>77</code></b> active days · Peak Day: <b><code>2026-11-08</code> (<code>93</code> contributions)</b> · Longest Streak: <b><code>8</code> consecutive days</b> · Original Public Repos: <b><code>15</code></b> (<code>18</code> total including <code>3</code> open-source forks).</li>
-</ul>
+<p>Parsed from <code>github.com/users/atharva081106/contributions</code> (<code>2025-11-23</code> to <code>2026-11-28</code>, <code>371</code> days) and updated every 12 hours via <a href="./.github/workflows/telemetry.yml"><code>.github/workflows/telemetry.yml</code></a> and <a href="./scripts/generate_assets.py"><code>scripts/generate_assets.py</code></a>.</p>
+
+<p><code>690</code> contributions across <code>78</code> active days, peaking at <code>93</code> on <code>2026-11-08</code> with an <code>8</code>-day streak across <code>15</code> original public repositories (<code>18</code> including <code>3</code> open-source forks).</p>
 
 <table>
   <tr>
-    <th>Window</th>
-    <th align="right">Feb '26</th>
-    <th align="right">Mar '26</th>
-    <th align="right">Jul '26</th>
-    <th align="right">Aug '26</th>
-    <th align="right">Sep '26</th>
-    <th align="right">Oct '26</th>
-    <th align="right">Nov '26</th>
-    <th align="right"><b>12-Month Total</b></th>
+    <th>Month</th>
+    <th align="right">Feb 26</th>
+    <th align="right">Mar 26</th>
+    <th align="right">Jul 26</th>
+    <th align="right">Aug 26</th>
+    <th align="right">Sep 26</th>
+    <th align="right">Oct 26</th>
+    <th align="right">Nov 26</th>
+    <th align="right">Total</th>
   </tr>
   <tr>
-    <td><b>Contributions</b></td>
+    <td>Contributions</td>
     <td align="right"><code>4</code></td>
     <td align="right"><code>15</code></td>
     <td align="right"><code>38</code></td>
     <td align="right"><code>52</code></td>
-    <td align="right"><b><code>298</code></b></td>
+    <td align="right"><code>298</code></td>
     <td align="right"><code>52</code></td>
-    <td align="right"><b><code>230</code></b></td>
-    <td align="right"><b><code>689</code></b></td>
+    <td align="right"><code>231</code></td>
+    <td align="right"><b><code>690</code></b></td>
   </tr>
 </table>
 
 </details>
 
----
-
 <a name="sec-stack"></a>
-## 02 · Language Footprint &amp; Capability Radar
+## Language footprint and capability profile
 
 <div align="center">
-  <img src="./assets/stack-3d-prisms.svg" width="100%" alt="3D Isometric Language Monoliths and Holographic Capability Radar" />
+  <img src="./assets/stack-3d-prisms.svg" width="100%" alt="Language byte distribution and engineering focus areas" />
 </div>
 
 <details>
-<summary><b>▸ Inspect Complete Verified Stack Breakdown (4.83 MB Public + Private Audit)</b></summary>
+<summary>Full stack details</summary>
 <br/>
 
 <table>
   <tr>
-    <th>Domain</th>
-    <th>Verified Technologies &amp; Production Usage</th>
+    <th>Area</th>
+    <th>Tools and languages</th>
   </tr>
   <tr>
-    <td><b>Programming &amp; Query</b></td>
-    <td><code>Python</code> (<code>1,646.7 KB</code> public + <code>1.56 MB</code> in <code>SatQuery-AI</code>), <code>Jupyter</code> (<code>1,135.0 KB</code>), <code>TypeScript</code> (<code>908.1 KB</code> + <code>452 KB</code> in <code>SatQuery-AI</code>), <code>JavaScript</code> (<code>720.4 KB</code>), <code>C++</code>, <code>SQL</code>, <code>T-SQL</code>, <code>Bash</code></td>
+    <td>Languages</td>
+    <td><code>Python</code> (<code>1,646.7 KB</code> public, <code>1.56 MB</code> in <code>SatQuery-AI</code>), <code>Jupyter</code> (<code>1,135.0 KB</code>), <code>TypeScript</code> (<code>908.1 KB</code>, <code>452 KB</code> in <code>SatQuery-AI</code>), <code>JavaScript</code> (<code>720.4 KB</code>), <code>C++</code>, <code>SQL</code>, <code>T-SQL</code>, <code>Bash</code></td>
   </tr>
   <tr>
-    <td><b>Agentic AI &amp; RAG</b></td>
-    <td><code>LangGraph</code> (stateful HITL &amp; verification graphs), <code>LangChain</code>, <code>Qdrant</code>, <code>Pinecone</code>, <code>Mistral Embed</code>, <code>Sarvam STT</code>, <code>Gemini</code>, <code>NVIDIA NIM</code>, Prompt Guardrails</td>
+    <td>Agentic AI and RAG</td>
+    <td><code>LangGraph</code>, <code>LangChain</code>, <code>Qdrant</code>, <code>Pinecone</code>, <code>Mistral Embed</code>, <code>Sarvam STT</code>, <code>Gemini</code>, <code>NVIDIA NIM</code></td>
   </tr>
   <tr>
-    <td><b>ML / DL &amp; GeoAI</b></td>
-    <td><code>PyTorch</code>, <code>Scikit-learn</code>, <code>Optuna</code> (Constrained TPE), <code>ONNX Runtime</code> (INT8 &amp; probability parity), <code>PEFT / LoRA</code>, <code>VLMs</code>, <code>MediaPipe</code>, <code>OpenCV</code>, <code>Rasterio</code>, <code>GDAL</code></td>
+    <td>ML and GeoAI</td>
+    <td><code>PyTorch</code>, <code>Scikit-learn</code>, <code>Optuna</code>, <code>ONNX Runtime</code>, <code>PEFT/LoRA</code>, <code>MediaPipe</code>, <code>OpenCV</code>, <code>Rasterio</code>, <code>GDAL</code></td>
   </tr>
   <tr>
-    <td><b>Backend &amp; Data</b></td>
-    <td><code>FastAPI</code>, <code>Uvicorn</code>, <code>Pydantic</code>, <code>SQLAlchemy</code>, <code>PostgreSQL</code>, <code>MSSQL</code>, <code>SQLite</code>, Response Caching (<code>&lt;200ms</code> prod FastAPI at Boatigo)</td>
+    <td>Backend and data</td>
+    <td><code>FastAPI</code>, <code>Uvicorn</code>, <code>Pydantic</code>, <code>SQLAlchemy</code>, <code>PostgreSQL</code>, <code>MSSQL</code>, <code>SQLite</code></td>
   </tr>
   <tr>
-    <td><b>3D Web &amp; Infra</b></td>
-    <td><code>Next.js 15/16</code>, <code>React 19</code>, <code>Three.js</code>, <code>Lenis</code>, <code>Framer Motion</code>, <code>Streamlit</code>, <code>PyDeck</code>, <code>Docker</code>, <code>Cloudflare Workers</code>, <code>GitHub Actions CI</code></td>
+    <td>Web and deployment</td>
+    <td><code>Next.js 15/16</code>, <code>React 19</code>, <code>Three.js</code>, <code>Lenis</code>, <code>Streamlit</code>, <code>PyDeck</code>, <code>Docker</code>, <code>Cloudflare Workers</code>, <code>GitHub Actions</code></td>
   </tr>
 </table>
 
 </details>
 
----
-
 <a name="sec-topology"></a>
-## 03 · Three-Tier Systems Constellation
+## System layers
 
 <div align="center">
-  <img src="./assets/projects-3d-topology.svg" width="100%" alt="3D Isometric Multi-Plane Architecture Constellation of 7 Featured Repositories" />
+  <img src="./assets/projects-3d-topology.svg" width="100%" alt="Three-tier architecture overview of seven repositories" />
 </div>
 
----
-
 <a name="sec-systems"></a>
-## 04 · Seven Shipped Systems · Interactive Proof Dossiers
-
-> Click **`▸ Architecture, Metrics & Proof`** inside any card below to inspect verified benchmarks, pipeline design, and deployment evidence directly in place.
+## Projects
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-<h3>🛰️ 01 · <a href="https://github.com/atharva081106/SatQuery-AI">SatQuery-AI</a></h3>
-<b>Multimodal Vision-Language Earth Observation System</b><br/><br/>
-<a href="https://sat-query-ai-frontiers.vercel.app/"><img src="https://img.shields.io/badge/LIVE_FRONTEND-HTTP_200-10b981?style=flat-square" alt="Live Frontend"/></a>
-<img src="https://img.shields.io/badge/REPO-PRIVATE_210_COMMITS-f43f5e?style=flat-square" alt="Private Repo 210 Commits"/>
-<img src="https://img.shields.io/badge/ISRO_SAC-PS26167_SIH_2026-22d3ee?style=flat-square" alt="ISRO SAC PS26167"/>
+<h3><a href="https://github.com/atharva081106/SatQuery-AI">SatQuery-AI</a></h3>
+<sub>Multimodal satellite imagery system (ISRO SAC PS26167) · Private repo (210 commits) · <a href="https://sat-query-ai-frontiers.vercel.app/">Live demo</a></sub>
 <br/><br/>
-Air-gapped agentic VLM system engineered for <b>ISRO Space Applications Centre (PS26167)</b> unifying optical-SAR fusion, bi-temporal change VQA, land-cover segmentation, and RFC 7946 GeoJSON vector export under a geospatial anti-hallucination gate.
+Offline agentic vision-language system for optical-SAR fusion, bi-temporal change VQA, land-cover segmentation, and RFC 7946 GeoJSON export behind a geospatial compatibility gate.
 
 <details>
-<summary><b>▸ Architecture, Metrics &amp; Proof (81/81 Tests · 69.04% CDVQA)</b></summary>
+<summary>Benchmarks and architecture (81 tests)</summary>
 <ul>
-  <li><b>CDVQA Held-Out Test Set 1</b> (<code>39,686</code> Qs / <code>968</code> scene pairs): <b><code>69.04%</code></b> OA on Seed 42 (<code>68.83%</code> 3-seed mean vs <code>67.64%</code> blind head probe; paired <i>t</i> = <code>5.199</code>, <i>p</i> = <code>0.0351</code>).</li>
-  <li><b>Agentic Controller</b> (<code>tests/routing_cases.jsonl</code>, <code>167</code> cases): <b><code>91.02%</code></b> task &amp; tool routing accuracy, <b><code>99.31%</code></b> valid tool-chain rate, <b><code>90.91%</code></b> adversarial rejection.</li>
-  <li><b>Spatial Anti-Hallucination Gate:</b> CRS intersection + SIFT/RANSAC homography achieves <b><code>100.0%</code></b> disparate pair rejection (<code>0.0</code> FPR).</li>
-  <li><b>Cross-Modal Optical-SAR (<code>BEN-GE-800</code>):</b> <b><code>59.73%</code></b> test macro IoU (<code>119</code> parent-granule disjoint patches; <code>78.28%</code> Veg / <code>56.88%</code> Water / <code>44.02%</code> Built).</li>
-  <li><b>Edge ONNX INT8 Acceleration:</b> <b><code>3.40 ms</code></b> Optical-SAR (<code>2.11x</code> over <code>7.16 ms</code> FP32) and <b><code>44.80 ms</code></b> end-to-end (<code>1.66x</code> over <code>74.20 ms</code> FP32).</li>
-  <li><b>Audit Gate:</b> <code>81/81</code> backend pytest cases pass (<code>9.15s</code>); AST claims auditor (<code>scripts/audit_claims.py</code>) verifies <code>0</code> hardcoded confidence constants.</li>
-  <li><b>Stack:</b> <code>PyTorch</code> · <code>PEFT/LoRA</code> · <code>ONNX Runtime</code> · <code>FastAPI</code> · <code>GDAL</code> · <code>Rasterio</code> · <code>Next.js</code></li>
-  <li><b>Links:</b> <a href="https://github.com/atharva081106/SatQuery-AI">Repository</a> · <a href="https://sat-query-ai-frontiers.vercel.app/">Live Cockpit</a></li>
+  <li>Scored <code>69.04%</code> overall accuracy on Seed 42 of CDVQA Test Set 1 across <code>39,686</code> questions and <code>968</code> scene pairs (<code>68.83%</code> 3-seed mean vs <code>67.64%</code> blind head probe; paired <i>t</i> = <code>5.199</code>, <i>p</i> = <code>0.0351</code>).</li>
+  <li>Reached <code>91.02%</code> task and tool routing accuracy across <code>167</code> test cases, with a <code>99.31%</code> valid sequence rate and <code>90.91%</code> adversarial rejection.</li>
+  <li>Enforces CRS intersection and SIFT/RANSAC homography checks, rejecting disparate image pairs at <code>100.0%</code> with zero false positives.</li>
+  <li>Achieved <code>59.73%</code> test macro IoU on <code>BEN-GE-800</code> across <code>119</code> disjoint patches (<code>78.28%</code> vegetation, <code>56.88%</code> water, <code>44.02%</code> built-up).</li>
+  <li>Quantized ONNX INT8 models run Optical-SAR fusion in <code>3.40 ms</code> (<code>2.11x</code> faster than <code>7.16 ms</code> FP32) and full pipelines in <code>44.80 ms</code> (<code>1.66x</code> speedup).</li>
+  <li>Verified by <code>81/81</code> passing pytest cases (<code>9.15s</code>) and an AST claims auditor checking for zero hardcoded confidence constants.</li>
+  <li>Built with <code>PyTorch</code>, <code>PEFT/LoRA</code>, <code>ONNX Runtime</code>, <code>FastAPI</code>, <code>GDAL</code>, <code>Rasterio</code>, and <code>Next.js</code>.</li>
 </ul>
 </details>
 
 </td>
 <td width="50%" valign="top">
 
-<h3>⚙️ 02 · <a href="https://github.com/atharva081106/neoforge">neoforge (NeuroForge)</a></h3>
-<b>Autonomous ML Experimentation &amp; SHA-256 Registry Platform</b><br/><br/>
-<a href="https://neuroforge.atharvawani.workers.dev"><img src="https://img.shields.io/badge/LIVE_WORKERS-HTTP_200-10b981?style=flat-square" alt="Live Workers"/></a>
-<img src="https://img.shields.io/badge/COMMITS-19-22d3ee?style=flat-square" alt="19 Commits"/>
-<img src="https://img.shields.io/badge/PYTEST-389_PASSING-10b981?style=flat-square" alt="389 Passing Tests"/>
+<h3><a href="https://github.com/atharva081106/neoforge">neoforge</a></h3>
+<sub>ML experimentation and model registry · 19 commits · <a href="https://neuroforge.atharvawani.workers.dev">Live app</a></sub>
 <br/><br/>
-Constraint-aware ML experimentation platform translating natural-language goals into deterministic training, Optuna TPE HPO, bounded LangGraph planning, Pareto selection (<code>p95</code>, <code>size</code>, <code>recall</code>), ONNX conversion, and SHA-256 verified deployment bundles.
+Translates natural-language ML goals into deterministic training pipelines, constrained Optuna HPO, bounded LangGraph planning, Pareto selection across recall and CPU latency, ONNX conversion, and SHA-256 verified deployment bundles.
 
 <details>
-<summary><b>▸ Architecture, Metrics &amp; Proof (389 Tests · 0.8980 F1)</b></summary>
+<summary>Benchmarks and architecture (389 tests)</summary>
 <ul>
-  <li><b>Equal-Budget Planner Benchmark</b> (<code>scripts/benchmark_planners.py</code> on <code>synthetic_churn.csv</code>, cap <code>9</code> runs, <code>precision >= 0.65</code>, <code>p95 <= 25ms</code>):
-    <ul>
-      <li><b>Bounded LangGraph Agent:</b> <code>6</code> runs · <b><code>0.8980</code></b> test F1 · <b><code>6.874 ms</code></b> p95 · <code>0.0049 MB</code> · <code>25.900s</code></li>
-      <li><b>Optuna HPO:</b> <code>9</code> runs · <code>0.8627</code> test F1 · <code>6.681 ms</code> p95 · <code>45.816s</code></li>
-      <li><b>Baseline:</b> <code>3</code> runs · <code>0.8333</code> test F1 · <code>14.418 ms</code> p95 · <code>0.0993 MB</code> · <code>24.222s</code></li>
-    </ul>
-  </li>
-  <li><b>Verification &amp; Hardening:</b> <b><code>389</code></b> pytest tests passing, <code>ruff</code> clean on <code>97</code> files, <code>skl2onnx</code> probability parity <code>&lt; 1e-4</code>, constant-time <code>hmac.compare_digest</code> SHA-256 registry checks, <code>D-001</code>–<code>D-028</code> satisfied.</li>
-  <li><b>Deployment:</b> Scroll-free React + TypeScript cockpit on <b>Cloudflare Workers</b> (<code>worker/index.js</code>) + FastAPI Docker blueprint (<code>render.yaml</code>).</li>
-  <li><b>Stack:</b> <code>Python 3.11</code> · <code>Scikit-learn</code> · <code>Optuna</code> · <code>LangGraph</code> · <code>ONNX</code> · <code>FastAPI</code> · <code>React</code> · <code>TypeScript</code></li>
-  <li><b>Links:</b> <a href="https://github.com/atharva081106/neoforge">Repository</a> · <a href="https://neuroforge.atharvawani.workers.dev">Live Workers App</a></li>
+  <li>On <code>synthetic_churn.csv</code> (cap <code>9</code> runs, <code>precision &gt;= 0.65</code>, <code>p95 &lt;= 25 ms</code>), the bounded LangGraph planner converged in <code>6</code> runs (<code>25.900s</code>) at <code>0.8980</code> test F1 and <code>6.874 ms</code> p95 latency (<code>0.0049 MB</code>).</li>
+  <li>Compared against Optuna HPO (<code>9</code> runs, <code>0.8627</code> F1, <code>6.681 ms</code> p95, <code>45.816s</code>) and the baseline sweep (<code>3</code> runs, <code>0.8333</code> F1, <code>14.418 ms</code> p95, <code>24.222s</code>).</li>
+  <li>Passes <code>389</code> pytest tests, <code>ruff</code> checks on <code>97</code> files, <code>skl2onnx</code> probability parity checks within <code>1e-4</code>, and constant-time <code>hmac.compare_digest</code> SHA-256 registry checks.</li>
+  <li>Served via a React and TypeScript interface on Cloudflare Workers (<code>worker/index.js</code>) paired with a FastAPI Docker service (<code>render.yaml</code>).</li>
 </ul>
 </details>
 
@@ -189,44 +164,35 @@ Constraint-aware ML experimentation platform translating natural-language goals 
 <tr>
 <td width="50%" valign="top">
 
-<h3>🧊 03 · <a href="https://github.com/atharva081106/Coldpulse-Ops">Coldpulse-Ops</a></h3>
-<b>Agentic Cold-Chain Control Plane &amp; HITL Dispatch Console</b><br/><br/>
-<img src="https://img.shields.io/badge/TELEMETRY-32%2C065_ROWS-22d3ee?style=flat-square" alt="32065 Rows"/>
-<img src="https://img.shields.io/badge/COMMITS-12-22d3ee?style=flat-square" alt="12 Commits"/>
-<a href="https://github.com/atharva081106/Coldpulse-Ops/actions"><img src="https://img.shields.io/github/actions/workflow/status/atharva081106/Coldpulse-Ops/ci.yml?branch=main&style=flat-square&label=CI" alt="ColdPulse CI"/></a>
+<h3><a href="https://github.com/atharva081106/Coldpulse-Ops">Coldpulse-Ops</a></h3>
+<sub>Cold-chain operations console · 12 commits · <a href="https://github.com/atharva081106/Coldpulse-Ops/actions">CI status</a></sub>
 <br/><br/>
-Forward-deployed operations platform integrating refrigerated fleet telemetry, live weather corridor risk scoring, SOP compliance RAG, and Human-in-the-Loop (HITL) escalation approvals with strict SQL injection guardrails.
+Agentic operations console combining refrigerated fleet telemetry, live weather corridor scoring, SOP retrieval, and human-in-the-loop escalation approvals under read-only SQL guardrails.
 
 <details>
-<summary><b>▸ Architecture, Metrics &amp; Proof (32,065 Records · HITL Gate)</b></summary>
+<summary>Benchmarks and architecture (7 tests, 32,065 rows)</summary>
 <ul>
-  <li><b>Data Scale &amp; Dual Backend:</b> Auto-routes between enterprise <code>MSSQL</code> (<code>FDE_VIEWS.VW_ACTIVE_FLEET</code>) and zero-config <code>SQLite</code> seeded across <b><code>32,065</code></b> fleet telemetry records (<code>dynamic_supply_chain_logistics_dataset.csv</code>).</li>
-  <li><b>SQL &amp; Action Guardrails:</b> <code>validate_readonly_sql</code> permits single-statement <code>SELECT</code>/<code>WITH</code> only and blocks mutating/DDL keywords; LangGraph <code>interrupt_before=["action_tools"]</code> enforces dispatcher approval prior to ticket/webhook dispatch with full <code>AgentAuditLog</code> trail.</li>
-  <li><b>Weather &amp; Multi-Cargo SOP:</b> Queries Open-Meteo current + 6h precipitation forecasts (<code>0–10</code> stress index) alongside Pinecone / local TF-IDF SOP rules (Fresh <code>0–4°C</code>, Frozen <code>≤ -18°C</code>, Pharma <code>2–8°C</code>).</li>
-  <li><b>Testing &amp; Stack:</b> <code>7</code> pytest pipeline tests + headless Streamlit <code>AppTest</code> in GitHub Actions CI · <code>LangGraph</code> · <code>SQLAlchemy</code> · <code>PyDeck</code> · <code>Altair</code> · <code>NVIDIA NIM / OpenAI / DeepSeek / Ollama</code>.</li>
-  <li><b>Links:</b> <a href="https://github.com/atharva081106/Coldpulse-Ops">Repository</a> · <a href="https://github.com/atharva081106/Coldpulse-Ops/actions">CI Runs</a></li>
+  <li>Supports enterprise <code>MSSQL</code> (<code>FDE_VIEWS.VW_ACTIVE_FLEET</code>) and local <code>SQLite</code> seeded with <code>32,065</code> telemetry rows from <code>dynamic_supply_chain_logistics_dataset.csv</code>.</li>
+  <li><code>validate_readonly_sql</code> restricts queries to single-statement <code>SELECT</code> or <code>WITH</code> blocks; LangGraph <code>interrupt_before=["action_tools"]</code> pauses before ticket or webhook dispatch and writes to <code>AgentAuditLog</code>.</li>
+  <li>Pulls Open-Meteo current conditions and 6-hour precipitation forecasts alongside Pinecone or local TF-IDF SOP documents for fresh, frozen, and pharma cargo rules.</li>
+  <li>Verified by <code>7</code> pytest pipeline tests and headless Streamlit <code>AppTest</code> runs in GitHub Actions CI, using <code>LangGraph</code>, <code>SQLAlchemy</code>, <code>PyDeck</code>, and <code>Altair</code>.</li>
 </ul>
 </details>
 
 </td>
 <td width="50%" valign="top">
 
-<h3>🎙️ 04 · <a href="https://github.com/atharva081106/Voice-Enabled_RAG">Voice-Enabled_RAG</a></h3>
-<b>Typed 5-Stage Stateful Voice RAG State Machine</b><br/><br/>
-<img src="https://img.shields.io/badge/COMMITS-17-22d3ee?style=flat-square" alt="17 Commits"/>
-<img src="https://img.shields.io/badge/LANGGRAPH-GROUNDING_LOOP-10b981?style=flat-square" alt="LangGraph Grounding"/>
-<img src="https://img.shields.io/badge/DOCKER-COMPOSE_READY-3b82f6?style=flat-square" alt="Docker Ready"/>
+<h3><a href="https://github.com/atharva081106/Voice-Enabled_RAG">Voice-Enabled_RAG</a></h3>
+<sub>Stateful voice RAG pipeline · 17 commits</sub>
 <br/><br/>
-Voice-driven Retrieval-Augmented Generation pipeline modeled as an explicit typed LangGraph state machine with speech transcription, safety gating, multi-strategy Qdrant indexing, dual-LLM fallback, and self-correcting hallucination verification.
+Models voice-driven retrieval-augmented generation as a five-stage typed LangGraph state machine with speech transcription, safety filtering, multi-strategy Qdrant search, dual-LLM fallback, and grounding verification retries.
 
 <details>
-<summary><b>▸ Architecture, Metrics &amp; Proof (5-Stage Graph · Per-Node Latency)</b></summary>
+<summary>Pipeline and stack details</summary>
 <ul>
-  <li><b>Pipeline Topology:</b> <code>Sarvam AI STT</code> → <code>Safety &amp; Off-Topic Gate</code> → <code>Qdrant Multi-Strategy Retrieval (adaptive-window + paragraph + sentence via mistral-embed)</code> → <code>Top-k Rerank</code> → <code>Gemini 1.5 Flash (Mistral Large fallback)</code> → <code>Grounding Verifier (up to 2 strict retries before safe refusal)</code>.</li>
-  <li><b>Observability &amp; Benchmarking:</b> Tracks per-stage latency across every node; includes standalone <code>benchmark.py</code> measuring <code>P50 / P70 / P100</code> latency plus error and refusal rates across <code>N</code> queries.</li>
-  <li><b>API &amp; UI:</b> FastAPI endpoints (<code>/api/voice/query</code>, <code>/api/text/retrieve</code>, <code>/api/datasets/ingest</code>) paired with a <code>React 19 + TypeScript + Three.js + Framer Motion</code> waveform and latency timeline UI.</li>
-  <li><b>Stack:</b> <code>Python</code> (<code>35.1 KB</code>) · <code>TypeScript</code> (<code>86.8 KB</code>) · <code>FastAPI</code> · <code>LangGraph</code> · <code>Qdrant</code> · <code>Docker</code></li>
-  <li><b>Links:</b> <a href="https://github.com/atharva081106/Voice-Enabled_RAG">Repository</a></li>
+  <li>Routes queries through <code>Sarvam AI STT</code>, a safety and off-topic classifier, multi-strategy <code>Qdrant</code> retrieval (adaptive window, paragraph, and sentence chunks with <code>mistral-embed</code>), top-k reranking, and <code>Gemini 1.5 Flash</code> with fallback to <code>Mistral Large</code>.</li>
+  <li>Checks every answer against retrieved context and runs up to <code>2</code> stricter regeneration passes before refusing unsupported queries.</li>
+  <li>Includes <code>benchmark.py</code> to record <code>P50</code>, <code>P70</code>, and <code>P100</code> per-stage latencies, refusal rates, and error counts across a FastAPI backend and React 19 + Three.js frontend.</li>
 </ul>
 </details>
 
@@ -235,42 +201,32 @@ Voice-driven Retrieval-Augmented Generation pipeline modeled as an explicit type
 <tr>
 <td width="50%" valign="top">
 
-<h3>🌀 05 · <a href="https://github.com/atharva081106/me.atharva">me.atharva</a></h3>
-<b>2000vh Scroll-Physics 3D Hawkins Lab Portfolio</b><br/><br/>
-<a href="https://me-atharva.vercel.app"><img src="https://img.shields.io/badge/LIVE_SITE-HTTP_200-10b981?style=flat-square" alt="Live Portfolio"/></a>
-<img src="https://img.shields.io/badge/FRAMES-1%2C413_SEQUENCE-a78bfa?style=flat-square" alt="1413 Frames"/>
-<img src="https://img.shields.io/badge/NEXT.JS_15-REACT_19-07090f?style=flat-square" alt="Next.js 15"/>
+<h3><a href="https://github.com/atharva081106/me.atharva">me.atharva</a></h3>
+<sub>Scroll-driven portfolio · 4 commits · <a href="https://me-atharva.vercel.app">Live site</a></sub>
 <br/><br/>
-Cinematic scroll-driven interactive portfolio inspired by Hawkins National Laboratory (<code>179.7 MB</code> asset-rich repo), syncing <code>Lenis</code> smooth-scroll physics across a <code>2000vh</code> track with pre-rendered 4K/desktop frame sequences, an interactive project bookshelf, CRT tech terminal, and Web Audio foley.
+Scroll-synced portfolio built with Next.js 15, React 19, and Lenis over a <code>2000vh</code> track playing <code>1,413</code> pre-rendered image frames across six scenes, alongside interactive project books and Web Audio sound effects.
 
 <details>
-<summary><b>▸ Architecture, Metrics &amp; Proof (1,413 Frames · 6 Chapters)</b></summary>
+<summary>Architecture and asset breakdown</summary>
 <ul>
-  <li><b>Scroll-Driven Canvas Engine (<code>HeroCanvas.tsx</code>):</b> Interpolates (<code>LERP_SPEED = 26</code>, <code>24 FPS</code>) across <b><code>1,413</code></b> sequenced frames partitioned into 6 spatial transitions: <code>277</code> Hero + <code>176</code> Transition + <code>240</code> End Vortex + <code>240</code> Lab + <code>240</code> Experience + <code>240</code> Contact Wall frames.</li>
-  <li><b>Interactive Modules:</b> <code>SignalPreloader</code>, <code>PhysicalBookJournal</code> (spread-by-spread technical project dossiers), <code>CDPlayer</code> audio deck, <code>BatsSwarm</code>, <code>WindowRainEffect</code>, <code>TechStackSection</code> CRT lab, and Joyce Wall contact hotspots.</li>
-  <li><b>Codebase &amp; Deploy:</b> <code>TypeScript</code> (<code>321.9 KB</code>) + <code>CSS</code> (<code>119.7 KB</code>), configured for <b>Vercel</b> (<code>me-atharva.vercel.app</code>, live <code>HTTP 200</code>) and <code>@opennextjs/cloudflare</code> edge deployment.</li>
-  <li><b>Links:</b> <a href="https://github.com/atharva081106/me.atharva">Repository</a> · <a href="https://me-atharva.vercel.app">Live Interactive Experience</a></li>
+  <li>Interpolates (<code>LERP_SPEED = 26</code> at <code>24 FPS</code>) across <code>277</code> hero, <code>176</code> transition, <code>240</code> end vortex, <code>240</code> lab, <code>240</code> experience, and <code>240</code> contact frames inside <code>HeroCanvas.tsx</code>.</li>
+  <li>Written in <code>TypeScript</code> (<code>321.9 KB</code>) and <code>CSS</code> (<code>119.7 KB</code>) with <code>@opennextjs/cloudflare</code> and Vercel deployment support.</li>
 </ul>
 </details>
 
 </td>
 <td width="50%" valign="top">
 
-<h3>📊 06 · <a href="https://github.com/atharva081106/costomer-churn-predictor-">costomer-churn-predictor-</a></h3>
-<b>NEXUS RETAIN AI (ChurnLens) Retention Platform</b><br/><br/>
-<img src="https://img.shields.io/badge/ACCURACY-80.2%25_RF-f59e0b?style=flat-square" alt="80.2% Accuracy"/>
-<img src="https://img.shields.io/badge/COMMITS-13-22d3ee?style=flat-square" alt="13 Commits"/>
-<a href="https://costomer-churn-predictor-2.onrender.com/"><img src="https://img.shields.io/badge/RENDER-DEPLOYED-10b981?style=flat-square" alt="Render Deployed"/></a>
+<h3><a href="https://github.com/atharva081106/costomer-churn-predictor-">costomer-churn-predictor-</a></h3>
+<sub>Customer churn prediction app · 13 commits · <a href="https://costomer-churn-predictor-2.onrender.com/">Render app</a></sub>
 <br/><br/>
-End-to-end supervised ML churn intelligence system bridging EDA and <code>GridSearchCV</code> Random Forest modeling to a production FastAPI inference service with an animated SVG semicircle risk gauge and dynamic retention strategy engine.
+Supervised churn prediction workflow pairing EDA and a Random Forest classifier with a FastAPI prediction endpoint, an SVG risk gauge, and rule-based retention suggestions.
 
 <details>
-<summary><b>▸ Architecture, Metrics &amp; Proof (80.2% RF · FastAPI + SVG Gauge)</b></summary>
+<summary>Model and serving details (80.2% accuracy)</summary>
 <ul>
-  <li><b>Model &amp; Preprocessing:</b> Exploratory analysis (<code>1.14 MB</code> Jupyter notebook), <code>TotalCharges</code> type coercion, nominal encoding, and <code>GridSearchCV</code>-tuned <b>Random Forest Classifier</b> reaching <b><code>80.2%</code></b> accuracy (<code>churn_model.pkl</code> + <code>features.json</code>).</li>
-  <li><b>Serving &amp; Decision Intelligence:</b> Pydantic-validated <code>POST /predict</code> FastAPI endpoint (<code>app/predictor.py</code>, <code>app/schemas.py</code>) powering a responsive fluid-grid dashboard (<code>clamp()</code>) that outputs real-time <b>Key Risk Drivers</b> and <b>Retention Recommendations</b> alongside an animated SVG needle gauge.</li>
-  <li><b>Infrastructure:</b> Declarative <code>render.yaml</code> deployment (<code>costomer-churn-predictor-2.onrender.com</code>, Render free tier cold-starts on idle).</li>
-  <li><b>Links:</b> <a href="https://github.com/atharva081106/costomer-churn-predictor-">Repository</a> · <a href="https://costomer-churn-predictor-2.onrender.com/">Render App</a></li>
+  <li>Trains a <code>GridSearchCV</code>-tuned Random Forest classifier in a <code>1.14 MB</code> EDA notebook, reaching <code>80.2%</code> accuracy after cleaning <code>TotalCharges</code> and encoding categorical features.</li>
+  <li>Exposes a Pydantic-validated <code>POST /predict</code> FastAPI route serving an HTML/CSS/JS frontend with an animated semicircle gauge and key risk driver output on Render.</li>
 </ul>
 </details>
 
@@ -279,18 +235,16 @@ End-to-end supervised ML churn intelligence system bridging EDA and <code>GridSe
 <tr>
 <td colspan="2" valign="top">
 
-<h3>🎮 07 · <a href="https://github.com/atharva081106/GestureStrike">GestureStrike</a> — <i>Hands-Free Computer Vision Arcade Protocol</i></h3>
-<img src="https://img.shields.io/badge/PURE_PYTHON-98.1_KB-22d3ee?style=flat-square" alt="98.1 KB Python"/>
-<img src="https://img.shields.io/badge/MEDIAPIPE-21_LANDMARKS-f59e0b?style=flat-square" alt="MediaPipe 21 Landmarks"/>
-<img src="https://img.shields.io/badge/ENEMY_AI-4_STATE_FSM-f43f5e?style=flat-square" alt="4-State FSM"/>
-&nbsp; Zero-mouse, zero-keyboard 2D survival shooter controlled via live webcam hand gestures (<code>vision/</code>, <code>game/</code>, <code>systems/</code>, <code>ui/</code>).
+<h3><a href="https://github.com/atharva081106/GestureStrike">GestureStrike</a></h3>
+<sub>Webcam hand-gesture arcade shooter · 2 commits · 98.1 KB Python</sub>
+<br/><br/>
+Hands-free 2D survival shooter in Pygame driven by MediaPipe webcam hand tracking, exponential cursor smoothing, a four-state enemy behavior machine, and adaptive difficulty scaling.
 
 <details>
-<summary><b>▸ Architecture, Signal Processing &amp; Gameplay Proof (2 Commits · Pure Python CV)</b></summary>
+<summary>Vision and gameplay details</summary>
 <ul>
-  <li><b>Computer Vision Pipeline (<code>vision/</code>):</b> MediaPipe 21-landmark detector supporting 1-hand or 2-hand split control, <b>exponential cursor smoothing (<code>alpha=0.35</code>)</b> with dead-zone suppression, and <b>3-frame gesture confirmation</b> (<code>Index</code> = Aim, <code>Open Palm</code> = Auto-Fire, <code>Fist</code> = 3s Electric Shield).</li>
-  <li><b>Enemy AI &amp; Adaptive Loop (<code>game/</code>, <code>systems/</code>):</b> 4 evolving enemy tiers (<code>Drone → Armoured → Elite → Boss</code>) driven by a <b><code>SEEK → DODGE → AGGRESSIVE → STAGGER</code></b> state machine, <b><code>300</code>-particle</b> object pool, camera shake, stereo-panned 3-track adaptive music (<code>1.2s</code> crossfade), and a <b><code>10.0s</code> adaptive difficulty controller</b> scaling speed &amp; spawn intervals dynamically (<code>Accuracy &gt; 70%</code> ramps up; <code>&lt; 40%</code> eases off).</li>
-  <li><b>Links:</b> <a href="https://github.com/atharva081106/GestureStrike">Repository</a></li>
+  <li>Tracks <code>21</code> hand landmarks across one or two hands with exponential smoothing (<code>alpha=0.35</code>), dead-zone suppression, and <code>3</code>-frame gesture confirmation for aiming (index), auto-fire (open palm), and a <code>3s</code> shield (fist).</li>
+  <li>Runs four enemy tiers through a <code>SEEK</code>, <code>DODGE</code>, <code>AGGRESSIVE</code>, and <code>STAGGER</code> state machine, backed by a <code>300</code>-particle pool, stereo-panned audio across three crossfading music tracks, and a <code>10s</code> adaptive difficulty evaluator.</li>
 </ul>
 </details>
 
@@ -298,84 +252,82 @@ End-to-end supervised ML churn intelligence system bridging EDA and <code>GridSe
 </tr>
 </table>
 
----
-
 <a name="sec-benchmarks"></a>
-## 05 · Forensic Benchmark Ledgers
+## Benchmarks
 
 <details>
-<summary><b>▸ Ledger A · SatQuery AI — ISRO SAC Audited Test Metrics &amp; INT8 Profiling (reports/benchmark_evaluation/)</b></summary>
+<summary>SatQuery AI held-out evaluations and INT8 latency</summary>
 <br/>
 
 <table>
   <tr>
-    <th>Evaluation Track</th>
-    <th align="right">Measured Result</th>
-    <th>Baseline / Protocol</th>
-    <th>Source Artifact</th>
+    <th>Evaluation</th>
+    <th align="right">Measured result</th>
+    <th>Reference or condition</th>
+    <th>Report file</th>
   </tr>
   <tr>
-    <td><b>CDVQA Held-Out Test 1 (Seed 42)</b></td>
-    <td align="right"><b><code>69.04%</code> OA</b> / <code>60.08%</code> AA</td>
+    <td>CDVQA Test Set 1 (Seed 42)</td>
+    <td align="right"><code>69.04%</code> OA, <code>60.08%</code> AA</td>
     <td><code>69.03%</code> Yuan et al. TGRS 2022 (<code>39,686</code> Qs)</td>
     <td><code>satquery_final_test_metrics.json</code></td>
   </tr>
   <tr>
-    <td><b>CDVQA 3-Seed Visual Ablation</b></td>
-    <td align="right"><b><code>68.83%</code></b> vs <code>67.64%</code> Blind</td>
-    <td>Paired <i>t</i> = <code>5.199</code>, <b><i>p</i> = <code>0.0351</code></b> (<code>df=2</code>)</td>
+    <td>CDVQA 3-seed visual ablation</td>
+    <td align="right"><code>68.83%</code> vs <code>67.64%</code> blind</td>
+    <td>Paired <i>t</i> = <code>5.199</code>, <i>p</i> = <code>0.0351</code> (<code>df=2</code>)</td>
     <td><code>cdvqa_final_test_evaluation.json</code></td>
   </tr>
   <tr>
-    <td><b>Agentic Intent &amp; Tool Routing</b></td>
-    <td align="right"><b><code>91.02%</code> Acc</b> · <b><code>99.31%</code> Seq</b></td>
-    <td><code>167</code> cases (<code>90.91%</code> adversarial reject)</td>
+    <td>Agentic intent and tool routing</td>
+    <td align="right"><code>91.02%</code> acc, <code>99.31%</code> seq</td>
+    <td><code>167</code> cases (<code>90.91%</code> adversarial rejection)</td>
     <td><code>reports/routing.json</code></td>
   </tr>
   <tr>
-    <td><b>Spatial Compatibility Gate</b></td>
-    <td align="right"><b><code>100.0%</code> True Reject</b></td>
+    <td>Spatial compatibility gate</td>
+    <td align="right"><code>100.0%</code> true reject</td>
     <td><code>0.0</code> FPR on non-overlapping GeoTIFF pairs</td>
     <td><code>reports/cross_modal.json</code></td>
   </tr>
   <tr>
-    <td><b>Optical-SAR Fusion (<code>BEN-GE-800</code>)</b></td>
-    <td align="right"><b><code>59.73%</code> Test Macro IoU</b></td>
-    <td><code>119</code> parent-granule disjoint patches (<code>84.90%</code> micro)</td>
+    <td>Optical-SAR fusion (BEN-GE-800)</td>
+    <td align="right"><code>59.73%</code> macro IoU</td>
+    <td><code>119</code> disjoint patches (<code>84.90%</code> micro IoU)</td>
     <td><code>satquery_final_test_metrics.json</code></td>
   </tr>
   <tr>
-    <td><b>ONNX INT8 Edge Acceleration</b></td>
-    <td align="right"><b><code>3.40 ms</code></b> tile · <b><code>44.80 ms</code></b> e2e</td>
-    <td><code>2.11x</code> / <code>1.66x</code> speedup vs FP32 on 12-thread CPU</td>
+    <td>ONNX INT8 CPU latency</td>
+    <td align="right"><code>3.40 ms</code> tile, <code>44.80 ms</code> e2e</td>
+    <td><code>2.11x</code> / <code>1.66x</code> faster than FP32 on 12-thread CPU</td>
     <td><code>README.md</code> / <code>reports/latency.json</code></td>
   </tr>
 </table>
 
-<p><i>Audit Disclosure:</i> Per <code>satquery_final_test_metrics.json</code>, VRSBench grounding (<code>0.01%</code> heuristic contour baseline) and ISRO qualitative rasters without ground-truth labels are explicitly flagged rather than extrapolated.</p>
+<p>Note from <code>satquery_final_test_metrics.json</code>: VRSBench visual grounding (<code>0.01%</code>) reflects a heuristic contour baseline on 15 synthetic samples, and ISRO demonstration rasters do not have labeled pixel ground truth.</p>
 
 </details>
 
 <details>
-<summary><b>▸ Ledger B · NeuroForge — Equal-Budget Planner Comparison (scripts/benchmark_planners.py)</b></summary>
+<summary>NeuroForge equal-budget planner comparison (scripts/benchmark_planners.py)</summary>
 <br/>
 
-<p>Protocol: <code>tests/fixtures/synthetic_churn.csv</code> (<code>240</code> rows, <code>70/15/15</code> split, <code>seed=42</code>, budget cap <code>9</code>, constraints <code>precision &gt;= 0.65</code> &amp; <code>p95 &lt;= 25.0 ms</code>).</p>
+<p>Measured on <code>tests/fixtures/synthetic_churn.csv</code> (<code>240</code> rows, <code>70/15/15</code> split, <code>seed=42</code>, budget cap <code>9</code>, constraints <code>precision &gt;= 0.65</code> and <code>p95 &lt;= 25.0 ms</code>).</p>
 
 <table>
   <tr>
-    <th>Planner Mode</th>
+    <th>Planner</th>
     <th align="right">Runs</th>
     <th align="right">Feasible</th>
-    <th>Selected Model</th>
-    <th align="right">Val Recall</th>
-    <th align="right">Protected Test F1</th>
+    <th>Selected model</th>
+    <th align="right">Val recall</th>
+    <th align="right">Test F1</th>
     <th align="right">Best p95 (ms)</th>
     <th align="right">Size (MB)</th>
-    <th align="right">Wall Clock</th>
+    <th align="right">Wall time</th>
   </tr>
   <tr>
-    <td><b>Baseline</b></td>
+    <td>Baseline</td>
     <td align="right"><code>3</code></td>
     <td align="right"><code>2</code></td>
     <td><code>hist_gradient_boosting</code></td>
@@ -386,53 +338,48 @@ End-to-end supervised ML churn intelligence system bridging EDA and <code>GridSe
     <td align="right"><code>24.222s</code></td>
   </tr>
   <tr>
-    <td><b>Optuna HPO</b></td>
+    <td>Optuna HPO</td>
     <td align="right"><code>9</code></td>
     <td align="right"><code>6</code></td>
     <td><code>logistic_regression_hpo_000</code></td>
     <td align="right"><code>1.0000</code></td>
     <td align="right"><code>0.8627</code></td>
-    <td align="right"><b><code>6.681</code></b></td>
+    <td align="right"><code>6.681</code></td>
     <td align="right"><code>0.0049</code></td>
     <td align="right"><code>45.816s</code></td>
   </tr>
   <tr>
-    <td><b>Bounded Agent</b></td>
-    <td align="right"><b><code>6</code></b></td>
+    <td>Bounded agent</td>
+    <td align="right"><code>6</code></td>
     <td align="right"><code>4</code></td>
     <td><code>logistic_regression_agent</code></td>
     <td align="right"><code>0.9583</code></td>
     <td align="right"><b><code>0.8980</code></b></td>
     <td align="right"><code>6.874</code></td>
-    <td align="right"><b><code>0.0049</code></b></td>
+    <td align="right"><code>0.0049</code></td>
     <td align="right"><code>25.900s</code></td>
   </tr>
 </table>
 
 </details>
 
----
-
 <a name="sec-experience"></a>
-## 06 · Experience, Open-Source &amp; Credentials
+## Experience, open source, and education
 
-### 💼 Experience
-- **Boatigo Private Limited** — *AI Engineer Intern* *(Remote · Sep 2026 – Nov 2026)*
-  - Architected and deployed **StandBharat**, an AI-powered marketing platform integrating strategy generation, ad content synthesis, and campaign analytics.
-  - Integrated structured-prompting AI itinerary generation with response caching into an existing travel platform.
-  - Built **FastAPI** microservices and tuned caching &amp; API execution paths to achieve reported response latency **`< 200 ms`**.
+### Work experience
+- **Boatigo Private Limited**, AI Engineer Intern (Remote, Sep 2026 to Nov 2026): Built and deployed StandBharat (marketing strategy generation, ad content synthesis, campaign analytics), integrated cached structured-prompt itinerary generation into a travel platform, and tuned FastAPI microservices to stay under `200 ms` reported latency.
 
-### 🌐 Verified Open-Source Pull Requests (`6` PRs Submitted)
+### Open-source pull requests
 
 <details open>
-<summary><b>▸ Inspect Real PR Ledger (foss42/apidash &amp; garrytan/gstack)</b></summary>
+<summary>Six pull requests submitted to foss42/apidash and garrytan/gstack</summary>
 <br/>
 
 <table>
   <tr>
     <th>Repository</th>
     <th>PR</th>
-    <th>Title / Scope</th>
+    <th>Summary</th>
     <th>Diff</th>
     <th>Status</th>
   </tr>
@@ -441,59 +388,57 @@ End-to-end supervised ML churn intelligence system bridging EDA and <code>GridSe
     <td><a href="https://github.com/foss42/apidash/pull/1939"><code>#1939</code></a></td>
     <td><code>test(widgets): add unit test for field_search</code></td>
     <td><code>+98 / -0</code> (<code>1</code> file)</td>
-    <td><code>Open</code></td>
+    <td>Open</td>
   </tr>
   <tr>
     <td><code>foss42/apidash</code></td>
     <td><a href="https://github.com/foss42/apidash/pull/1936"><code>#1936</code></a></td>
     <td><code>test(widgets): add unit test for field_cell</code></td>
     <td><code>+97 / -0</code> (<code>1</code> file)</td>
-    <td><code>Open</code></td>
+    <td>Open</td>
   </tr>
   <tr>
     <td><code>garrytan/gstack</code></td>
     <td><a href="https://github.com/garrytan/gstack/pull/4316"><code>#4316</code></a></td>
     <td>Fix single-page <code>gbrain</code> lookups for <code>compiled_truth</code> and lowercase slugs</td>
     <td><code>+244 / -45</code> (<code>2</code> files)</td>
-    <td><code>Closed</code></td>
+    <td>Closed</td>
   </tr>
   <tr>
     <td><code>garrytan/gstack</code></td>
     <td><a href="https://github.com/garrytan/gstack/pull/4315"><code>#4315</code></a></td>
     <td>Set <code>BRANCH</code> in <code>/test-audit</code> before looking up eng-review seed test plans</td>
     <td><code>+14 / -0</code> (<code>3</code> files)</td>
-    <td><code>Closed</code></td>
+    <td>Closed</td>
   </tr>
   <tr>
     <td><code>garrytan/gstack</code></td>
     <td><a href="https://github.com/garrytan/gstack/pull/4314"><code>#4314</code></a></td>
     <td>Convert non-PNG Gemini image responses to PNG in design tool</td>
     <td><code>+218 / -24</code> (<code>9</code> files)</td>
-    <td><code>Closed</code></td>
+    <td>Closed</td>
   </tr>
   <tr>
     <td><code>garrytan/gstack</code></td>
     <td><a href="https://github.com/garrytan/gstack/pull/4309"><code>#4309</code></a></td>
     <td>Stop secrets check flagging JS template-literal keys (<code>#4287</code>)</td>
     <td><code>+210 / -0</code> (<code>2</code> files)</td>
-    <td><code>Closed</code></td>
+    <td>Closed</td>
   </tr>
 </table>
 
 </details>
 
-### 🎓 Dual-Degree Education &amp; Leadership
-| Credential | Institution / Scope | Verified Detail |
+### Education and leadership
+| Item | Institution or context | Details |
 |---|---|---|
-| **B.Tech in Artificial Intelligence &amp; Machine Learning** | P.E.S. Modern College of Engineering, Pune | `2024 – 2028` · **CGPA: `8.90 / 10`** |
-| **BS in Data Science &amp; Applications** | Indian Institute of Technology (IIT) Madras | Concurrent Degree · **In Progress** |
-| **AI/ML Lead** | CoDE Club | Led technical bootcamps, mentored peers &amp; integrations |
-| **Algorithms &amp; Certifications** | LeetCode · Google · Udemy | **`150+` LeetCode problems solved** · Google AI Cert · Python Pro Bootcamp |
+| B.Tech in AI and Machine Learning | P.E.S. Modern College of Engineering, Pune | 2024 to 2028, CGPA 8.90/10 |
+| BS in Data Science and Applications | Indian Institute of Technology (IIT) Madras | In progress |
+| AI/ML Lead | CoDE Club | Bootcamps, peer mentoring, technical integrations |
+| Problem solving and courses | LeetCode, Google, Udemy | 150+ LeetCode problems solved, Google AI Certification, Python Pro Bootcamp |
 
----
+<br/>
 
 <div align="center">
-
-<img src="./assets/footer-3d-horizon.svg" width="100%" alt="3D Perspective Horizon Signal Footer" />
-
+  <img src="./assets/footer-3d-horizon.svg" width="100%" alt="Perspective wireframe footer" />
 </div>
