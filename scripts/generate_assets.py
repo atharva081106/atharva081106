@@ -404,10 +404,10 @@ def build_hero_svg(snap: dict, theme: str) -> str:
   {"".join(edge_svg)}
   {"".join(atom_svg)}
 
-  <text x="{cx0}" y="316" font-family="{FONT_MONO}" font-size="9.5" fill="{c["text_3"]}" text-anchor="middle">C₂₀ crystal lattice · 3D projection</text>
+  <text x="{cx0}" y="316" font-family="{FONT_MONO}" font-size="9.5" fill="{c["text_3"]}" text-anchor="middle">C₂₀ crystal lattice · 91.02% routing yield</text>
 
   <!-- Right side: Breaking Bad Periodic Name Lockup (no enclosing cards) -->
-  <text x="394" y="52" font-family="{FONT_MONO}" font-size="11" fill="{c["ochre"]}">Pune, India · Formula 04</text>
+  <text x="394" y="52" font-family="{FONT_MONO}" font-size="11" fill="{c["ochre"]}">Superlab Batch 04 · Pune, India</text>
 
   <!-- Line 1: [85 At] harva Upendra -->
   <rect x="394" y="66" width="54" height="54" rx="4" fill="url(#bbTileGrad)" stroke="{c["chem_tile_border"]}" stroke-width="1.1"/>
@@ -428,27 +428,27 @@ def build_hero_svg(snap: dict, theme: str) -> str:
   <text x="506" y="169" font-family="{FONT_SANS}" font-size="34" font-weight="600" fill="{c["text_1"]}" letter-spacing="-0.4">ani</text>
 
   <!-- Subtitle & academic line -->
-  <text x="394" y="210" font-family="{FONT_SANS}" font-size="14" fill="{c["text_2"]}">AI and ML Engineer · Agentic workflows, multimodal vision, FastAPI</text>
+  <text x="394" y="210" font-family="{FONT_SANS}" font-size="14" fill="{c["text_2"]}">Lead Chemist &amp; AI Engineer · Agentic cooks, GeoAI vision, FastAPI</text>
   <text x="394" y="231" font-family="{FONT_SANS}" font-size="12" fill="{c["text_3"]}">B.Tech AI/ML (8.90 CGPA) · IIT Madras BS Data Science · Ex-Boatigo AI Intern</text>
 
   <line x1="394" y1="249" x2="932" y2="249" stroke="{c["line"]}" stroke-width="1"/>
 
   <!-- Unboxed metrics strip -->
   <text x="394" y="284" font-family="{FONT_MONO}" font-size="23" font-weight="600" fill="{c["text_1"]}">{total_contribs}</text>
-  <text x="394" y="302" font-family="{FONT_SANS}" font-size="11.5" fill="{c["text_2"]}">Contributions (12m)</text>
-  <text x="394" y="317" font-family="{FONT_MONO}" font-size="9.5" fill="{c["text_3"]}">{active_days} active · peak {peak_cnt}/d</text>
+  <text x="394" y="302" font-family="{FONT_SANS}" font-size="11.5" fill="{c["text_2"]}">Cooks logged (12m)</text>
+  <text x="394" y="317" font-family="{FONT_MONO}" font-size="9.5" fill="{c["text_3"]}">{active_days} shifts · peak {peak_cnt}/d</text>
 
   <text x="540" y="284" font-family="{FONT_MONO}" font-size="23" font-weight="600" fill="{c["chem"]}">477</text>
-  <text x="540" y="302" font-family="{FONT_SANS}" font-size="11.5" fill="{c["text_2"]}">Verified tests</text>
-  <text x="540" y="317" font-family="{FONT_MONO}" font-size="9.5" fill="{c["text_3"]}">389 + 81 + 7 suites</text>
+  <text x="540" y="302" font-family="{FONT_SANS}" font-size="11.5" fill="{c["text_2"]}">Purity assays</text>
+  <text x="540" y="317" font-family="{FONT_MONO}" font-size="9.5" fill="{c["text_3"]}">389 + 81 + 7 pytest</text>
 
   <text x="678" y="284" font-family="{FONT_MONO}" font-size="23" font-weight="600" fill="{c["crystal"]}">&lt;200 ms</text>
-  <text x="678" y="302" font-family="{FONT_SANS}" font-size="11.5" fill="{c["text_2"]}">FastAPI &amp; ONNX</text>
+  <text x="678" y="302" font-family="{FONT_SANS}" font-size="11.5" fill="{c["text_2"]}">Reaction speed</text>
   <text x="678" y="317" font-family="{FONT_MONO}" font-size="9.5" fill="{c["text_3"]}">3.4 ms INT8 tile</text>
 
   <text x="828" y="284" font-family="{FONT_MONO}" font-size="23" font-weight="600" fill="{c["ochre"]}">{public_repos}/3</text>
-  <text x="828" y="302" font-family="{FONT_SANS}" font-size="11.5" fill="{c["text_2"]}">Repos / live</text>
-  <text x="828" y="317" font-family="{FONT_MONO}" font-size="9.5" fill="{c["text_3"]}">3 deployed apps</text>
+  <text x="828" y="302" font-family="{FONT_SANS}" font-size="11.5" fill="{c["text_2"]}">Formulas / live</text>
+  <text x="828" y="317" font-family="{FONT_MONO}" font-size="9.5" fill="{c["text_3"]}">3 live operations</text>
 </svg>'''
 
 
@@ -553,22 +553,22 @@ def build_contrib_skyline_svg(snap: dict, theme: str) -> str:
     sx, sy = sep_anchor_xy
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" role="img" aria-label="Isometric 3D terrain of {total} GitHub contributions across 371 days">
-  <text x="16" y="26" font-family="{FONT_MONO}" font-size="11" fill="{c["text_3"]}">371-day yield terrain (53 × 7 isometric grid) · github.com/users/atharva081106/contributions</text>
+  <text x="16" y="26" font-family="{FONT_MONO}" font-size="11" fill="{c["text_3"]}">371-day cook yield (53 × 7 desert mesa) · github.com/users/atharva081106/contributions</text>
 
   <g>{"".join(prisms)}</g>
   {"".join(month_labels)}
 
   <circle cx="{px:.1f}" cy="{py:.1f}" r="3" fill="{c["ochre"]}" stroke="{c["void"]}" stroke-width="0.9"/>
   <polyline points="{px:.1f},{py:.1f} {px-20:.1f},{py-22:.1f} {px-172:.1f},{py-22:.1f}" fill="none" stroke="{c["ochre"]}" stroke-opacity="0.75" stroke-width="1"/>
-  <text x="{px-24:.1f}" y="{py-27:.1f}" font-family="{FONT_MONO}" font-size="10" fill="{c["ochre"]}" text-anchor="end">Peak {peak["date"]}: {peak["count"]}</text>
+  <text x="{px-24:.1f}" y="{py-27:.1f}" font-family="{FONT_MONO}" font-size="10" fill="{c["ochre"]}" text-anchor="end">Peak batch {peak["date"]}: {peak["count"]}</text>
 
   <circle cx="{sx:.1f}" cy="{sy:.1f}" r="2.8" fill="{c["crystal"]}"/>
   <polyline points="{sx:.1f},{sy:.1f} {sx-18:.1f},{sy-38:.1f} {sx-158:.1f},{sy-38:.1f}" fill="none" stroke="{c["crystal"]}" stroke-opacity="0.75" stroke-width="1"/>
-  <text x="{sx-22:.1f}" y="{sy-43:.1f}" font-family="{FONT_MONO}" font-size="10" fill="{c["crystal"]}" text-anchor="end">Sep 2026: {sep_total} contribs</text>
+  <text x="{sx-22:.1f}" y="{sy-43:.1f}" font-family="{FONT_MONO}" font-size="10" fill="{c["crystal"]}" text-anchor="end">Sep cook: {sep_total} batches</text>
 
   <line x1="16" y1="350" x2="944" y2="350" stroke="{c["line"]}" stroke-width="0.8"/>
-  <text x="16" y="374" font-family="{FONT_MONO}" font-size="11" fill="{c["text_1"]}">Total {total}</text>
-  <text x="128" y="374" font-family="{FONT_MONO}" font-size="11" fill="{c["text_2"]}">Active {active_days}/371</text>
+  <text x="16" y="374" font-family="{FONT_MONO}" font-size="11" fill="{c["text_1"]}">Yield {total}</text>
+  <text x="128" y="374" font-family="{FONT_MONO}" font-size="11" fill="{c["text_2"]}">Shifts {active_days}/371</text>
   <text x="272" y="374" font-family="{FONT_MONO}" font-size="11" fill="{c["text_2"]}">Streak {best_streak}d</text>
   <text x="388" y="374" font-family="{FONT_MONO}" font-size="11" fill="{c["text_2"]}">Nov {nov_total}</text>
 
@@ -668,12 +668,12 @@ def build_stack_prisms_svg(snap: dict, theme: str) -> str:
     # Right half: Benzene-ring aromatic geometry + smooth capability loop
     rcx, rcy = 720.0, 186.0
     radar_axes = [
-        ("Agentic AI", 0.95, "LangGraph · HITL"),
-        ("Multimodal CV", 0.93, "VLM · SAR · MediaPipe"),
-        ("MLOps & ONNX", 0.91, "Optuna · INT8 · SHA-256"),
-        ("FastAPI & SQL", 0.90, "<200ms · Guardrails"),
-        ("RAG & Vectors", 0.88, "Qdrant · Grounding"),
-        ("Web & 3D UI", 0.86, "Next 15 · Scroll 3D"),
+        ("Agentic Cooks", 0.95, "LangGraph · HITL"),
+        ("GeoAI & Optics", 0.93, "VLM · SAR · MediaPipe"),
+        ("Distillation", 0.91, "Optuna · INT8 · SHA-256"),
+        ("API Catalysis", 0.90, "<200ms · Guardrails"),
+        ("Grounding RAG", 0.88, "Qdrant · Refusal"),
+        ("Lab Interfaces", 0.86, "Next 15 · Scroll 3D"),
     ]
 
     # Outer aromatic hexagon + inner benzene ring circle
@@ -726,13 +726,13 @@ def build_stack_prisms_svg(snap: dict, theme: str) -> str:
     orig_repos = snap.get("original_public_repos", 16)
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img" aria-label="3D graduated cylinders and benzene molecular capability graph">
-  <text x="16" y="24" font-family="{FONT_SANS}" font-size="15.5" font-weight="600" fill="{c["text_1"]}">{total_bytes/1e6:.2f} MB public reagents</text>
-  <text x="16" y="42" font-family="{FONT_MONO}" font-size="10" fill="{c["text_3"]}">{orig_repos} public repos · plus 1.56 MB Py, 452 KB TSX in SatQuery-AI</text>
+  <text x="16" y="24" font-family="{FONT_SANS}" font-size="15.5" font-weight="600" fill="{c["text_1"]}">{total_bytes/1e6:.2f} MB measured precursors</text>
+  <text x="16" y="42" font-family="{FONT_MONO}" font-size="10" fill="{c["text_3"]}">{orig_repos} public vessels · + 1.56 MB Py, 452 KB TSX in SatQuery-AI</text>
 
   {"".join(cylinders_svg)}
 
-  <text x="506" y="24" font-family="{FONT_SANS}" font-size="15.5" font-weight="600" fill="{c["text_1"]}">Molecular capability ring</text>
-  <text x="506" y="42" font-family="{FONT_MONO}" font-size="10" fill="{c["text_3"]}">Six verified engineering domains</text>
+  <text x="506" y="24" font-family="{FONT_SANS}" font-size="15.5" font-weight="600" fill="{c["text_1"]}">Superlab synthesis ring</text>
+  <text x="506" y="42" font-family="{FONT_MONO}" font-size="10" fill="{c["text_3"]}">Six verified reaction domains</text>
 
   {"".join(rings)}
   {"".join(axis_lines)}
@@ -752,9 +752,9 @@ def build_projects_topology_svg(snap: dict, theme: str) -> str:
     # (x, y, r, sym, title, meta, is_live, align, dx, dy)
     nodes = [
         (348.0, 198.0, 15.0, "Sq", "SatQuery-AI", "69.04% CDVQA · 3.4ms INT8", True, "end", -22, -2),
-        (612.0, 198.0, 15.0, "Nf", "neoforge", "0.8980 F1 · 389 tests", True, "start", 22, -2),
-        (268.0, 102.0, 13.0, "Cp", "Coldpulse-Ops", "32,065 rows · LangGraph HITL", False, "end", -20, -2),
-        (480.0, 78.0, 13.0, "Vr", "Voice-Enabled_RAG", "5-stage LangGraph · Qdrant", False, "middle", 0, -36),
+        (612.0, 198.0, 15.0, "Nf", "neoforge", "0.8980 F1 · 389 assays", True, "start", 22, -2),
+        (268.0, 102.0, 13.0, "Cp", "Coldpulse-Ops", "32,065 rows · reefer HITL", False, "end", -20, -2),
+        (480.0, 78.0, 13.0, "Vr", "Voice-Enabled_RAG", "5-stage containment · Qdrant", False, "middle", 0, -36),
         (692.0, 102.0, 13.0, "Cc", "costomer-churn-predictor-", "80.2% RF · FastAPI · Gauge", False, "start", 20, -2),
         (286.0, 298.0, 13.5, "Ma", "me.atharva", "1,413 frames · Next.js 15", True, "end", -20, 4),
         (674.0, 298.0, 12.5, "Gs", "GestureStrike", "21-landmark CV · 4-state FSM", False, "start", 20, 4),
@@ -796,7 +796,7 @@ def build_projects_topology_svg(snap: dict, theme: str) -> str:
 
   <circle cx="{cx}" cy="{cy}" r="22" fill="{c["chem"]}" fill-opacity="0.12" stroke="{c["chem"]}" stroke-opacity="0.55" stroke-width="1"/>
   <text x="{cx}" y="{cy + 4}" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{c["chem"]}" text-anchor="middle">AW</text>
-  <text x="{cx}" y="{cy + 39}" font-family="{FONT_MONO}" font-size="9.5" fill="{c["text_3"]}" text-anchor="middle">7 synthesized systems</text>
+  <text x="{cx}" y="{cy + 39}" font-family="{FONT_MONO}" font-size="9.5" fill="{c["text_3"]}" text-anchor="middle">7 active formulas</text>
 
   {"".join(node_svg)}
 </svg>'''
@@ -830,8 +830,8 @@ def build_footer_svg(theme: str) -> str:
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 120" width="960" height="120" role="img" aria-label="3D desert mesa contour footer">
   {"".join(ridges)}
-  <text x="480" y="54" font-family="{FONT_SANS}" font-size="13.5" font-weight="500" fill="{c["text_1"]}" text-anchor="middle">Atharva Upendra Wani · Pune, India</text>
-  <text x="480" y="75" font-family="{FONT_MONO}" font-size="10.5" fill="{c["chem"]}" text-anchor="middle">me-atharva.vercel.app  ·  atharva.upendra.wani@gmail.com</text>
+  <text x="480" y="54" font-family="{FONT_SANS}" font-size="13.5" font-weight="500" fill="{c["text_1"]}" text-anchor="middle">Atharva Upendra Wani · Cook clean, verify everything</text>
+  <text x="480" y="75" font-family="{FONT_MONO}" font-size="10.5" fill="{c["chem"]}" text-anchor="middle">me-atharva.vercel.app  ·  atharva.upendra.wani@gmail.com  ·  Pune, India</text>
 </svg>'''
 
 
