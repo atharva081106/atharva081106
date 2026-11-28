@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="3D Isometric Architecture Constellation connecting all 7 featured repositories">
+  <defs>
+    <linearGradient id="plane3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#3b0764" stop-opacity="0.48"/>
+    </linearGradient>
+    <linearGradient id="plane2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#082f49" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#064e3b" stop-opacity="0.52"/>
+    </linearGradient>
+    <linearGradient id="plane1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#2a0a18" stop-opacity="0.68"/>
+    </linearGradient>
+    <path id="busLeft" d="M235,342 C235,280 205,275 205,222 C205,175 270,155 270,114"/>
+    <path id="busMid" d="M480,342 C480,285 480,265 480,222 C480,170 480,155 480,114"/>
+    <path id="busRight" d="M725,342 C725,280 755,275 755,222 C755,175 690,155 690,114"/>
+  </defs>
+
+  <rect width="960" height="460" rx="18" fill="#05070d"/>
+  <rect x="12" y="12" width="936" height="436" rx="16" fill="#0b101b" stroke="#1a2742" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="34" y="42" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" fill="#22d3ee" letter-spacing="1.3">03 // 3D SYSTEMS ARCHITECTURE TOPOLOGY (7 FEATURED REPOSITORIES)</text>
+  <text x="34" y="66" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="21" font-weight="800" fill="#f8fafc">Three-Tier Engineering Stack &amp; Optical Telemetry Bus</text>
+
+  <!-- Animated Vertical Signal Buses -->
+  <use href="#busLeft" fill="none" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <use href="#busMid" fill="none" stroke="#10b981" stroke-opacity="0.28" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <use href="#busRight" fill="none" stroke="#f43f5e" stroke-opacity="0.28" stroke-width="1.6" stroke-dasharray="4 4"/>
+
+  <circle r="4" fill="#22d3ee">
+    <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#busLeft"/></animateMotion>
+  </circle>
+  <circle r="4" fill="#10b981">
+    <animateMotion dur="2.9s" repeatCount="indefinite"><mpath href="#busMid"/></animateMotion>
+  </circle>
+  <circle r="4" fill="#f43f5e">
+    <animateMotion dur="3.8s" repeatCount="indefinite"><mpath href="#busRight"/></animateMotion>
+  </circle>
+
+  <!-- LAYER 03 (TOP PLANE): INTERFACES, 3D WEB & VISION -->
+  <polygon points="86,84 874,84 918,176 42,176" fill="url(#plane3)" stroke="#7c3aed" stroke-opacity="0.7" stroke-width="1.2"/>
+  <text x="102" y="101" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="700" fill="#c4b5fd" letter-spacing="1">TIER 03 // 3D INTERACTIVE &amp; EDGE INTERFACES</text>
+
+  <!-- Node: me.atharva -->
+  <rect x="136" y="110" width="308" height="58" rx="8" fill="#0b1022" stroke="#a78bfa" stroke-width="1.3"/>
+  <circle cx="153" cy="128" r="4" fill="#10b981"/>
+  <text x="165" y="131.5" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5" font-weight="800" fill="#f8fafc">me.atharva</text>
+  <text x="432" y="131.5" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9" fill="#10b981" text-anchor="end">LIVE 200</text>
+  <text x="150" y="150" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.2" fill="#94a3b8">1,413 Frames · 2000vh Scroll 3D · Next 15</text>
+
+  <!-- Node: GestureStrike -->
+  <rect x="516" y="110" width="308" height="58" rx="8" fill="#0b1022" stroke="#38bdf8" stroke-width="1.3"/>
+  <circle cx="533" cy="128" r="4" fill="#22d3ee"/>
+  <text x="545" y="131.5" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5" font-weight="800" fill="#f8fafc">GestureStrike</text>
+  <text x="812" y="131.5" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9" fill="#22d3ee" text-anchor="end">PURE CV</text>
+  <text x="530" y="150" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.2" fill="#94a3b8">21-Landmark Hand CV · 4-State FSM · 300-Pool</text>
+
+  <!-- LAYER 02 (MIDDLE PLANE): AGENTIC & RAG ORCHESTRATION -->
+  <polygon points="74,200 886,200 928,296 32,296" fill="url(#plane2)" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="1.2"/>
+  <text x="90" y="218" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="700" fill="#67e8f9" letter-spacing="1">TIER 02 // AGENTIC ORCHESTRATION, RAG &amp; API INTELLIGENCE</text>
+
+  <!-- Node: Coldpulse-Ops -->
+  <rect x="54" y="228" width="270" height="58" rx="8" fill="#091521" stroke="#10b981" stroke-width="1.3"/>
+  <text x="68" y="248" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="800" fill="#f8fafc">Coldpulse-Ops</text>
+  <text x="312" y="248" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9" fill="#10b981" text-anchor="end">7 TESTS</text>
+  <text x="68" y="266" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.1" fill="#94a3b8">32,065 Rows · LangGraph HITL · SQL Guard</text>
+
+  <!-- Node: Voice-Enabled_RAG -->
+  <rect x="345" y="228" width="270" height="58" rx="8" fill="#091521" stroke="#22d3ee" stroke-width="1.3"/>
+  <text x="359" y="248" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="800" fill="#f8fafc">Voice-Enabled_RAG</text>
+  <text x="603" y="248" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9" fill="#22d3ee" text-anchor="end">17 COMMITS</text>
+  <text x="359" y="266" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.1" fill="#94a3b8">5-Stage LangGraph · Qdrant · Grounding</text>
+
+  <!-- Node: costomer-churn-predictor- -->
+  <rect x="636" y="228" width="270" height="58" rx="8" fill="#091521" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="650" y="248" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="800" fill="#f8fafc">ChurnLens AI</text>
+  <text x="894" y="248" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9" fill="#f59e0b" text-anchor="end">RENDER</text>
+  <text x="650" y="266" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.1" fill="#94a3b8">80.2% RF Acc · FastAPI · SVG Risk Gauge</text>
+
+  <!-- LAYER 01 (BASE PLANE): DETERMINISTIC ML & GEOAI ENGINES -->
+  <polygon points="62,324 898,324 938,424 22,424" fill="url(#plane1)" stroke="#f43f5e" stroke-opacity="0.72" stroke-width="1.2"/>
+  <text x="78" y="343" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="700" fill="#fda4af" letter-spacing="1">TIER 01 // DETERMINISTIC ML EXPERIMENTATION &amp; MULTIMODAL GEOAI CORES</text>
+
+  <!-- Node: SatQuery-AI -->
+  <rect x="78" y="354" width="388" height="60" rx="9" fill="#130b16" stroke="#f43f5e" stroke-width="1.5"/>
+  <circle cx="96" cy="374" r="4.5" fill="#10b981"/>
+  <text x="108" y="378" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="13" font-weight="800" fill="#f8fafc">SatQuery-AI (ISRO SAC PS26167)</text>
+  <text x="452" y="378" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9" fill="#f43f5e" text-anchor="end">210 COMMITS · LIVE</text>
+  <text x="94" y="399" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.3" fill="#94a3b8">69.04% CDVQA · 91.02% Routing · 3.4ms ONNX · 81 Tests</text>
+
+  <!-- Node: neoforge -->
+  <rect x="494" y="354" width="388" height="60" rx="9" fill="#0b1522" stroke="#22d3ee" stroke-width="1.5"/>
+  <circle cx="512" cy="374" r="4.5" fill="#10b981"/>
+  <text x="524" y="378" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="13" font-weight="800" fill="#f8fafc">neoforge (NeuroForge ML)</text>
+  <text x="868" y="378" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9" fill="#22d3ee" text-anchor="end">389 TESTS · LIVE</text>
+  <text x="510" y="399" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.3" fill="#94a3b8">0.8980 F1 · 6.87ms p95 · SHA-256 Registry · Workers</text>
+
+  <!-- Footer tag -->
+  <text x="480" y="441" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" fill="#64748b" text-anchor="middle">CLICK ANY REPOSITORY DOSSIER BELOW TO EXPAND ARCHITECTURE, BENCHMARKS &amp; AUDIT PROOF</text>
+</svg>

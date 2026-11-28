@@ -1,0 +1,43 @@
+name: Update 3D Telemetry Assets
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/generate_assets.py"
+      - ".github/workflows/telemetry.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  telemetry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Refresh telemetry snapshot and regenerate 3D SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/generate_assets.py --fetch
+
+      - name: Commit updated telemetry assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/telemetry_snapshot.json assets/*.svg
+          if git diff --cached --quiet; then
+            echo "No telemetry changes detected."
+          else
+            git commit -m "chore(telemetry): update 3D GitHub contribution & repo visuals"
+            git push
+          fi
