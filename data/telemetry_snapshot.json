@@ -8,7 +8,7 @@
   "contributions": {
     "total_last_year": 873,
     "active_days": 81,
-    "total_days": 371,
+    "total_days": 365,
     "best_streak": 8,
     "peak_day": {
       "date": "2026-11-08",
@@ -16,7 +16,6 @@
       "level": 4
     },
     "monthly": {
-      "2025-11": 0,
       "2025-12": 0,
       "2026-01": 0,
       "2026-02": 4,
@@ -32,41 +31,6 @@
       "2026-12": 1
     },
     "daily": [
-      {
-        "date": "2025-11-30",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-01",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-02",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-03",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-04",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-05",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-06",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2025-12-07",
         "count": 0,
@@ -1886,6 +1850,11 @@
         "date": "2026-12-05",
         "count": 0,
         "level": 0
+      },
+      {
+        "date": "2026-12-06",
+        "count": 0,
+        "level": 0
       }
     ]
   },
@@ -1938,5 +1907,5 @@
       "live": null
     }
   },
-  "refreshed_utc": "2026-12-05 19:37 UTC"
+  "refreshed_utc": "2026-12-06 04:29 UTC"
 }
