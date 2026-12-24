@@ -45,9 +45,9 @@
   <line x1="394" y1="249" x2="932" y2="249" stroke="#2c333d" stroke-width="1"/>
 
   <!-- Unboxed metrics strip -->
-  <text x="394" y="284" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="23" font-weight="600" fill="#e6edf3">878</text>
+  <text x="394" y="284" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="23" font-weight="600" fill="#e6edf3">885</text>
   <text x="394" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa4b0">Cooks logged (12m)</text>
-  <text x="394" y="317" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#707985">85 shifts · peak 148/d</text>
+  <text x="394" y="317" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#707985">87 shifts · peak 148/d</text>
 
   <text x="540" y="284" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="23" font-weight="600" fill="#6f9c56">477</text>
   <text x="540" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa4b0">Purity assays</text>
@@ -57,7 +57,7 @@
   <text x="678" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa4b0">Reaction speed</text>
   <text x="678" y="317" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#707985">3.4 ms INT8 tile</text>
 
-  <text x="828" y="284" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="23" font-weight="600" fill="#c79a52">19/3</text>
+  <text x="828" y="284" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="23" font-weight="600" fill="#c79a52">20/3</text>
   <text x="828" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa4b0">Formulas / live</text>
   <text x="828" y="317" font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#707985">3 live operations</text>
 </svg>
